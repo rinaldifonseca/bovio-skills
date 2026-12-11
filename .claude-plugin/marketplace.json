@@ -1,0 +1,17 @@
+{
+  "name": "bovio-skills",
+  "owner": {
+    "name": "Rinaldi Fonseca",
+    "url": "https://github.com/rinaldifonseca"
+  },
+  "metadata": {
+    "description": "Claude Code skills for work on the BoVio API (Vio.com) and around it"
+  },
+  "plugins": [
+    {
+      "name": "bovio",
+      "source": "./plugins/bovio",
+      "description": "Skills, agents and hooks for work on the BoVio API (Vio.com) and around it"
+    }
+  ]
+}

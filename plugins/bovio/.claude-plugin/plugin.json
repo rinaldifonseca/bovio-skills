@@ -1,0 +1,11 @@
+{
+  "name": "bovio",
+  "description": "Skills, agents and hooks for work on the BoVio API (Vio.com) and around it",
+  "author": {
+    "name": "Rinaldi Fonseca",
+    "url": "https://github.com/rinaldifonseca"
+  },
+  "homepage": "https://github.com/rinaldifonseca/bovio-skills",
+  "repository": "https://github.com/rinaldifonseca/bovio-skills",
+  "license": "MIT"
+}

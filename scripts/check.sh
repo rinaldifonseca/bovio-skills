@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+#
+# Checks the marketplace and the bovio plugin before a commit, and in CI.
+# Prints one FINDING= line per problem, then CHECK=OK, or CHECK=FAIL and exits 1:
+#
+# - `claude plugin validate` errors and warnings, for the marketplace and for the plugin.
+#   The only warning we accept is "no version": without a version, Claude Code uses the
+#   git commit SHA, so every push is an update;
+# - a path of one machine in a shipped file: /Users/, ~/.claude/, $HOME/.claude/, orca/.
+#   A skill finds its own files with ${CLAUDE_SKILL_DIR}, and another checkout with an
+#   env var that has a default.
+#
+#   scripts/check.sh
+
+set -u
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PLUGIN="plugins/bovio"
+MACHINE_PATH='/Users/|~/\.claude/|\$HOME/\.claude/|\$\{HOME\}/\.claude/|orca/'
+findings=0
+
+finding() {
+  echo "FINDING=$1"
+  findings=$((findings + 1))
+}
+
+validate() {
+  claude plugin validate "$1" --json 2>&1 | python3 -c '
+import json, sys
+
+text = sys.stdin.read()
+try:
+    report = json.loads(text)
+except ValueError:
+    print("validate did not return JSON: " + text.strip().replace("\n", " ")[:300])
+    sys.exit()
+
+root = sys.argv[1] + "/"
+
+def problems(part):
+    where = (part.get("file") or "").replace(root, "")
+    for kind in ("errors", "warnings"):
+        for item in part.get(kind) or []:
+            if kind == "warnings" and item.get("path", "").endswith("version"):
+                continue
+            print(kind[:-1] + " " + where + " " + item.get("path", "") + ": " + item.get("message", ""))
+
+problems(report.get("manifest") or {})
+for part in report.get("contents") or []:
+    problems(part)
+' "$ROOT"
+}
+
+cd "$ROOT" || exit 1
+
+if ! command -v claude >/dev/null; then
+  finding "the claude CLI is not installed: npm install -g @anthropic-ai/claude-code"
+else
+  for target in . "$PLUGIN"; do
+    while IFS= read -r problem; do
+      [ -n "$problem" ] && finding "validate $target: $problem"
+    done < <(validate "$target")
+  done
+fi
+
+# What git would ship: the tracked files and the new ones it does not ignore.
+files="$(git ls-files --cached --others --exclude-standard "$PLUGIN")"
+
+if [ -n "$files" ]; then
+  while IFS= read -r hit; do
+    [ -n "$hit" ] && finding "machine path: $(printf '%s' "$hit" | cut -c1-160)"
+  done < <(printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 grep -nIE "$MACHINE_PATH" 2>/dev/null)
+fi
+
+if [ "$findings" -eq 0 ]; then
+  echo "CHECK=OK"
+else
+  echo "CHECK=FAIL ($findings findings)"
+  exit 1
+fi
