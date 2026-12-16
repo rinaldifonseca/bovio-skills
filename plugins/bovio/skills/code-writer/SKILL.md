@@ -118,11 +118,12 @@ Before finalizing, verify:
       ${CLAUDE_SKILL_DIR}/checks/check_changes.sh <base-ref>
       ```
 
-      `<base-ref>` is the commit your work started from. Leave it out when nothing is committed
-      yet. The script formats each changed file and prints the broken rules. Fix every one before
-      you report the work done, and run it again until its last line says no rule is broken. A
-      rule left here becomes a review comment later. If it says the checks did not run, run the
-      command it gives and run it again
+      `${CLAUDE_SKILL_DIR}` is the folder of this `SKILL.md`, so use that folder when your agent
+      shows the variable as it is. `<base-ref>` is the commit your work started from. Leave it out
+      when nothing is committed yet. The script formats each changed file and prints the broken
+      rules. Fix every one before you report the work done, and run it again until its last line
+      says no rule is broken. A rule left here becomes a review comment later. If it says the
+      checks did not run, run the command it gives and run it again
 
 ## Integration with Codebase
 
@@ -139,8 +140,9 @@ applies there too:
 
 ## Requirements of the Checks
 
-The plugin that ships this skill runs `checks/check_file.sh` as a hook after each Edit, Write and
-Bash call. The hook and `checks/check_changes.sh` work on macOS and Linux, and need:
+The plugin that ships this skill runs `checks/check_file.sh` as a hook after each edit and each
+shell command, in Claude Code, Codex and Grok. Only Claude Code tells the hook which files a shell
+command changed. The hook and `checks/check_changes.sh` work on macOS and Linux, and need:
 
 - `jq`: the hook reads the edit from its JSON. Without `jq` the hook says so and checks nothing.
 - `bash`, `git`, `shasum`, and Elixir with Mix.
