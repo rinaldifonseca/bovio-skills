@@ -1,0 +1,1 @@
+{"session_id": "s1", "cwd": "/repo", "hook_event_name": "PostToolUse", "tool_name": "Bash", "tool_input": {"command": "git checkout main"}, "tool_response": {"stdout": "", "bashEditDiff": {"changedFiles": ["/repo/lib/a.ex", "/repo/lib/b.ex", "/repo/lib/c.ex", "/repo/lib/d.ex"]}}}

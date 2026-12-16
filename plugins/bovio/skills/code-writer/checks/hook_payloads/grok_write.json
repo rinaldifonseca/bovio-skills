@@ -1,0 +1,1 @@
+{"hookEventName": "post_tool_use", "hook_event_name": "PostToolUse", "sessionId": "s1", "session_id": "s1", "cwd": "/repo", "workspaceRoot": "/repo", "toolName": "write", "tool_name": "write", "toolInput": {"file_path": "lib/f.ex", "content": "x"}, "tool_input": {"file_path": "lib/f.ex", "content": "x"}, "toolResult": {"type": "Write"}, "tool_response": {"type": "Write"}}

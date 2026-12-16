@@ -1,0 +1,1 @@
+{"session_id": "s1", "cwd": "/repo", "hook_event_name": "PostToolUse", "model": "gpt-5.5", "turn_id": "t1", "tool_name": "Bash", "tool_use_id": "call_2", "tool_input": {"command": "sed -i '' s/a/b/ lib/b.ex"}, "tool_response": "Exit code: 0\nOutput:\n"}

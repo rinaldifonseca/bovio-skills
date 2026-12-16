@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
 # Formats an Elixir file and checks it against the code-writer rules, on the lines changed since
-# BASE (HEAD by default). Usage: check_file.sh FILE [BASE], or as a Claude Code PostToolUse hook,
-# which sends the hook JSON on stdin. Exit 2 sends the findings to Claude.
+# BASE (HEAD by default). Usage: check_file.sh FILE [BASE], or as a PostToolUse hook of Claude
+# Code, Codex or Grok, which sends the hook JSON on stdin. Exit 2 sends the findings to the model.
 
-# As a hook, check the file of an Edit or Write, or each file a Bash command changed. Agents often
-# edit with sed or python. Claude Code lists those files in bashEditDiff, but only for files under
-# the session's working directories. A command that changes more than 3 files is a git checkout,
-# rebase or generator, not a hand edit, and formatting its files would touch code nobody wrote.
+# As a hook, check each file the tool call wrote. hook_files.jq finds them in the JSON of each
+# agent.
 if [ -z "$1" ]; then
+  # Codex shows the stderr of exit 2 in place of the apply_patch result, so the model can think
+  # the patch failed and apply it again.
+  saved="Your edit is saved. Do not apply it again. Fix the problems above."
   # Without jq the hook reads no file, and the agent takes the silence for a clean edit.
   if ! command -v jq > /dev/null; then
     echo "code-writer checks did not run: jq is not installed. Ask the user to install jq." >&2
+    echo "$saved" >&2
     exit 2
   fi
-  changed_files=$(jq -r '.tool_input.file_path // empty,
-    (.tool_response.bashEditDiff.changedFiles // [] | select(length <= 3) | .[])')
+  changed_files=$(jq -r -f "$(dirname "$0")/hook_files.jq")
   status=0
   notes=
   while IFS= read -r changed; do
@@ -26,12 +27,13 @@ if [ -z "$1" ]; then
   done <<< "$changed_files"
   # The hook runs after each edit of a batch, so it can report a finding of an in-between state.
   # When a later edit makes that file clean, say so: silence leaves the agent acting on the old
-  # finding. Claude Code reads stdout JSON on exit 0, and stderr on exit 2.
+  # finding. The agent reads stdout JSON on exit 0, and stderr on exit 2.
   if [ -n "$notes" ] && [ "$status" -eq 2 ]; then
     echo "$notes" >&2
   elif [ -n "$notes" ]; then
     jq -n --arg text "$notes" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $text}}'
   fi
+  [ "$status" -eq 2 ] && echo "$saved" >&2
   exit "$status"
 fi
 

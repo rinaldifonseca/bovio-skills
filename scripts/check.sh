@@ -9,7 +9,8 @@
 # - a path of one machine in a shipped file: /Users/, ~/.claude/, $HOME/.claude/, orca/.
 #   A skill finds its own files with ${CLAUDE_SKILL_DIR}, and another checkout with an
 #   env var that has a default;
-# - Codex installs the plugin from this folder and lists the bovio:code-writer skill.
+# - Codex installs the plugin from this folder and lists the bovio:code-writer skill;
+# - the code-writer hook reads the files from the JSON of each agent (test_hooks.sh).
 #
 #   scripts/check.sh
 
@@ -94,6 +95,10 @@ else
     finding "codex does not list the bovio:code-writer skill"
   fi
   rm -rf "$codex_home"
+fi
+
+if ! output="$("$PLUGIN/skills/code-writer/checks/test_hooks.sh" 2>&1)"; then
+  finding "test_hooks.sh: $(printf '%s\n' "$output" | grep -v '^ok ' | tr '\n' ' ' | cut -c1-300)"
 fi
 
 if [ "$findings" -eq 0 ]; then
