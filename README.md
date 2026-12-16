@@ -27,7 +27,7 @@ To get updates without the command, open `/plugin`, go to **Marketplaces**, and 
 
 | Skill | What it does |
 | --- | --- |
-| _none yet_ | |
+| `code-writer` | Plans, writes and changes Elixir code and its unit tests in the BoVio API and its internal dependencies, with the project guidelines and the rules from code review. It comes with the `code-writer` agent and a hook that checks each edit (needs `jq`). |
 
 ## Change a skill
 
