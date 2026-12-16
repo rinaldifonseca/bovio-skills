@@ -77,7 +77,17 @@ api_only="--ignore-checks CommonLogger,OtherApp"
 [ -d "$project/apps/core/lib/core" ] && api_only=
 
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/code-writer-checks
-mkdir -p "$cache"
+off=$cache/off
+# The Codex sandbox can read the cache folder but not write it, and `mkdir -p` passes on a folder
+# that exists, so the test is a real write. There the checks write in $TMPDIR, and build.sh and
+# warm.py follow through XDG_CACHE_HOME. The warm VM stays off: in $TMPDIR its socket path is too
+# long on macOS, and on Linux the sandbox blocks Unix sockets.
+writable=1
+if ! { mkdir -p "$cache" && touch "$cache/hook.log"; } 2> /dev/null; then
+  export XDG_CACHE_HOME=${TMPDIR:-/tmp} CODE_WRITER_WARM=0
+  cache=$XDG_CACHE_HOME/code-writer-checks
+  { mkdir -p "$cache" && touch "$cache/hook.log"; } 2> /dev/null || writable=
+fi
 checks=$(cd "$(dirname "$0")" && pwd)
 
 # One line per run in hook.log: time, file, findings sent to Claude, seconds spent, and where the
@@ -100,9 +110,10 @@ finish() {
     mv -f "$cache/hook.log" "$cache/hook.log.1" 2> /dev/null
     find "$cache/pending" -type f -mmin +120 -exec rm -f {} + 2> /dev/null
   fi
+  # 2> comes first, so a read-only folder does not add an error line to the agent's message.
   printf '%s\t%s\t%s\t%s\t%s\n' "$(date +%FT%T)" "$file" "$1" "$SECONDS" \
     "load=${load:--} build=$build_seconds mix=$mix_seconds head=$head_seconds warm=$warm" \
-    >> "$cache/hook.log"
+    2> /dev/null >> "$cache/hook.log"
   # check_changes.sh counts these results for its last line.
   [ -n "${CODE_WRITER_RESULT:-}" ] && echo "$1" >> "$CODE_WRITER_RESULT"
   case $1 in
@@ -139,8 +150,21 @@ not_checked() { # reason fix result
   finish "$3" 2
 }
 
-# The off file lists project folders, one per line, where the checks do not run.
-grep -qxF "$project" "$cache/off" 2> /dev/null && finish off 0
+# The off file lists project folders, one per line, where the checks do not run. A sandbox that
+# cannot write the cache folder can still read it.
+grep -qxF "$project" "$off" 2> /dev/null && finish off 0
+
+[ -n "$writable" ] ||
+  not_checked "they cannot write a temporary file, so the folder is read-only" \
+    "Run the checks where they can write, such as the workspace-write sandbox of Codex." read-only
+
+# Mix 1.19 opens a local TCP socket, which the Codex sandbox blocks while network access is off.
+blocked_socket() { # output
+  grep -q 'failed to open a TCP socket.*:eperm' <<< "$1" &&
+    not_checked "the sandbox blocks the local socket of Mix" "Ask the user to allow network access:
+\`sandbox_workspace_write.network_access = true\` in the Codex config, or network access in the
+Codex permissions profile. Then run $checks/check_changes.sh again." sandbox
+}
 
 # Jason defines its Decimal encoder only when Decimal is compiled before it, and Mix does not
 # compile Jason again later. --include-children compiles every dep of Credo in order, with the
@@ -151,13 +175,17 @@ recheck="then run $checks/check_changes.sh there for the files you changed."
   not_checked "no deps" "Run \`mix deps.get && $compile_credo\` in $project, $recheck" no-deps
 
 start=$SECONDS
-build=$("$checks/build.sh" "$project")
+build=$("$checks/build.sh" "$project" 2>&1)
 built=$?
 build_seconds=$((SECONDS - start))
 case $built in
-  0) read -r env ebin <<< "$build" ;;
+  0) read -r env ebin <<< "$(tail -n 1 <<< "$build")" ;;
   2) not_checked "no compiled Credo" "Run \`$compile_credo\` in $project, $recheck" no-build ;;
-  *) not_checked "the checks did not compile" "Report the error above to the user." build-error ;;
+  *)
+    blocked_socket "$build"
+    not_checked "the checks did not compile" "$build
+Report this error to the user." build-error
+    ;;
 esac
 
 # Runs mix in the project with the checks loaded. build.sh says why --no-deps-check.
@@ -185,6 +213,7 @@ output=$(run_checks "$file" --config-file "$checks/credo.exs" $api_only --format
 exit_status=$?
 mix_seconds=$((SECONDS - start))
 warm=$(grep -c '^code-writer: warm$' <<< "$output")
+blocked_socket "$output"
 
 # A file caught between two edits of a batch, or with a merge conflict left, does not parse, and
 # `mix format` stops on it. That is the agent's to fix, not a crash to report, and the mark makes
