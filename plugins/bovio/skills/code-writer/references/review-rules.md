@@ -114,7 +114,7 @@ change it there.
 
 ### R05. Generate test values with the Factory helpers
 - severity: nit
-- rule: Generate IDs and other values with the app's `Factory` helpers, the domain one when it exists: `Factory.booking_id/0`, `Factory.provider_booking_id/0`, `Factory.payment_id/0`, `Factory.request_id/0`, else `Factory.uuid/0`, `Factory.integer/0`, `Factory.provider_code/0`, `Factory.utc_now/0`, `Factory.naive_utc_now/0`. Do not call `Faker` directly, `Ecto.UUID.generate/0`, `DateTime.utc_now/0`, or write literals, unless the test needs that exact value. When a fixed value is needed, make it realistic: provider codes are 3 uppercase letters, VPA is a gateway and not a provider code, IDs look like real IDs. A generated value has the shape of the real data too: a key that stores a SHA-256 hash is 64 lowercase hex characters, not a UUID. For a new domain format (tax IDs, hashes), add a generator to `Factory`. Bind a generated value to a variable and use the variable in the params and in the expected value.
+- rule: Generate IDs and other values with the app's `Factory` helpers, the domain one when it exists. In the BoVio API: `Factory.booking_id/0`, `Factory.provider_booking_id/0`, `Factory.payment_id/0`, `Factory.request_id/0`, else `Factory.uuid/0`, `Factory.integer/0`, `Factory.provider_code/0`, `Factory.utc_now/0`, `Factory.naive_utc_now/0`. When the app has no helper for the value, add one to its `Factory`. Do not call `Faker` directly, `Ecto.UUID.generate/0`, `DateTime.utc_now/0`, or write literals, unless the test needs that exact value. When a fixed value is needed, make it realistic: provider codes are 3 uppercase letters, VPA is a gateway and not a provider code, IDs look like real IDs. A generated value has the shape of the real data too: a key that stores a SHA-256 hash is 64 lowercase hex characters, not a UUID. For a new domain format (tax IDs, hashes), add a generator to `Factory`. Bind a generated value to a variable and use the variable in the params and in the expected value.
 - example:
   ```elixir
   # before
@@ -741,6 +741,6 @@ change it there.
   Common.Logger.warning("Similar offer task crashed", ...)
   ```
 
-### R57. Log through `BoFH.Common.Logger`
+### R57. Log through the logger of the project
 - severity: should
-- rule: Log through `BoFH.Common.Logger` with structured metadata. Never `MetaLogger`, hand-built JSON, values interpolated in the message, or `inspect/1` strings as metadata values when the value can be logged as JSON.
+- rule: Log with structured metadata through the logger of the project: `BoFH.Common.Logger` in the BoVio API, and elsewhere the logger the sibling modules use (often `MetaLogger`). In the BoVio API, never call `MetaLogger` directly. Never hand-built JSON, values interpolated in the message, or `inspect/1` strings as metadata values when the value can be logged as JSON.
