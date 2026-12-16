@@ -49,28 +49,7 @@ case "$file" in
   *) exit 0 ;;
 esac
 
-project=$(dirname "$file")
-while [ "$project" != / ] && [ ! -d "$project/deps/credo" ]; do
-  project=$(dirname "$project")
-done
-# A checkout whose mix.lock has Credo but that has no deps yet, such as a new worktree, is still a
-# project to check.
-if [ ! -d "$project/deps/credo" ]; then
-  project=$(dirname "$file")
-  while [ "$project" != / ] && ! grep -qs '"credo"' "$project/mix.lock"; do
-    project=$(dirname "$project")
-  done
-  [ "$project" = / ] && exit 0
-fi
-
-# The rules are the rules of the BoVio team, so the checks run only on its code: a BoVio API
-# checkout, known by its Core app, or a repository of the GitHub organizations of the team. Other
-# Elixir projects keep their own style. CODE_WRITER_ORGS changes the list.
-orgs=${CODE_WRITER_ORGS:-FindHotel|viodotcom}
-if [ ! -d "$project/apps/core/lib/core" ] &&
-  ! git -C "$project" remote get-url origin 2> /dev/null | grep -qiE "github\.com[:/]($orgs)/"; then
-  exit 0
-fi
+project=$("$(dirname "$0")/bovio_project.sh" "$(dirname "$file")") || exit 0
 # CommonLogger and the OtherApp checks know the umbrella apps and the logger of the BoVio API, so
 # they run only there. Credo matches each name as a regex on the check modules.
 api_only="--ignore-checks CommonLogger,OtherApp"
