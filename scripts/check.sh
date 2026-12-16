@@ -8,7 +8,8 @@
 #   git commit SHA, so every push is an update;
 # - a path of one machine in a shipped file: /Users/, ~/.claude/, $HOME/.claude/, orca/.
 #   A skill finds its own files with ${CLAUDE_SKILL_DIR}, and another checkout with an
-#   env var that has a default.
+#   env var that has a default;
+# - Codex installs the plugin from this folder and lists the bovio:code-writer skill.
 #
 #   scripts/check.sh
 
@@ -70,6 +71,29 @@ if [ -n "$files" ]; then
   while IFS= read -r hit; do
     [ -n "$hit" ] && finding "machine path: $(printf '%s' "$hit" | cut -c1-160)"
   done < <(printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 grep -nIE "$MACHINE_PATH" 2>/dev/null)
+fi
+
+# Codex copies the plugin into CODEX_HOME at install. A throwaway CODEX_HOME tests this folder and
+# leaves the user's Codex as it was.
+run_codex() {
+  if command -v codex >/dev/null; then
+    CODEX_HOME="$codex_home" codex "$@"
+  else
+    CODEX_HOME="$codex_home" npx -y @openai/codex "$@"
+  fi
+}
+
+if ! command -v codex >/dev/null && ! command -v npx >/dev/null; then
+  finding "the codex CLI is not installed: npm install -g @openai/codex"
+else
+  codex_home="$(mktemp -d)"
+  if ! output="$(run_codex plugin marketplace add "$ROOT" 2>&1 &&
+    run_codex plugin add bovio@bovio-skills 2>&1)"; then
+    finding "codex plugin install: $(printf '%s' "$output" | tr '\n' ' ' | cut -c1-300)"
+  elif ! run_codex debug prompt-input 2>/dev/null | grep -q 'bovio:code-writer:'; then
+    finding "codex does not list the bovio:code-writer skill"
+  fi
+  rm -rf "$codex_home"
 fi
 
 if [ "$findings" -eq 0 ]; then
