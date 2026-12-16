@@ -1,0 +1,1086 @@
+example AbbreviatedNames not-preferred 1: fires
+example AbbreviatedNames preferred 1: silent
+example AlphabeticalKeys not-preferred 1: fires
+example AlphabeticalKeys preferred 1: silent
+example AlphabeticalSchemaFields not-preferred 1: fires
+example AlphabeticalSchemaFields preferred 1: silent
+example AssertCompleteResult not-preferred 1: fires
+example AssertCompleteResult preferred 1: silent
+example AsyncTestCase not-preferred 1: fires
+example AsyncTestCase preferred 1: silent
+example BlankLineAfterDocExample not-preferred 1: does not parse
+example BlankLineAfterDocExample preferred 1: does not parse
+example CaseErrorPassthrough not-preferred 1: fires
+example CaseErrorPassthrough preferred 1: silent
+example CommonLogger not-preferred 1: fires
+example CommonLogger preferred 1: silent
+example DescribeFunctionArity not-preferred 1: does not parse
+example DescribeFunctionArity preferred 1: does not parse
+example DocModuleName not-preferred 1: does not parse
+example DocModuleName preferred 1: does not parse
+example DocTableAlignment not-preferred 1: does not parse
+example DocTableAlignment preferred 1: does not parse
+example FactoryTestData not-preferred 1: fires
+example FactoryTestData preferred 1: silent
+example FunctionBodyForm not-preferred 1: fires
+example FunctionBodyForm preferred 1: silent
+example HeredocTestDescriptionBreaks not-preferred 1: does not parse
+example HeredocTestDescriptionBreaks preferred 1: does not parse
+example LiteralHeadPattern not-preferred 1: silent
+example LiteralHeadPattern preferred 1: silent
+example MapUpdateIdiom not-preferred 1: fires
+example MapUpdateIdiom preferred 1: silent
+example MaybePrefix not-preferred 1: fires
+example MaybePrefix preferred 1: silent
+example MixedExtraction not-preferred 1: fires
+example MixedExtraction preferred 1: silent
+example MultiClauseHeadExtraction not-preferred 1: does not parse
+example MultiClauseHeadExtraction preferred 1: does not parse
+example NamedCallbackParameters not-preferred 1: fires
+example NamedCallbackParameters preferred 1: silent
+example NegatedCondition not-preferred 1: fires
+example NegatedCondition preferred 1: silent
+example NestedCalls not-preferred 1: fires
+example NestedCalls preferred 1: silent
+example NestedConditional not-preferred 1: fires
+example NestedConditional preferred 1: silent
+example NoBlankLineBetweenClauses not-preferred 1: fires
+example NoBlankLineBetweenClauses preferred 1: silent
+example OtherAppAlias not-preferred 1: silent
+example OtherAppAlias preferred 1: silent
+example OtherAppPrefix not-preferred 1: silent
+example OtherAppPrefix preferred 1: silent
+example PipeLinePerCall not-preferred 1: fires
+example PipeLinePerCall preferred 1: silent
+example PublicFunctionDoc not-preferred 1: fires
+example PublicFunctionDoc preferred 1: does not parse
+example RepeatedHeadBinding not-preferred 1: does not parse
+example RepeatedHeadBinding preferred 1: does not parse
+example SameNameDifferentStructs not-preferred 1: fires
+example SameNameDifferentStructs preferred 1: silent
+example SetupReturnValue not-preferred 1: silent
+example SetupReturnValue preferred 1: silent
+example SingleLineTestDescription not-preferred 1: does not parse
+example SingleLineTestDescription preferred 1: does not parse
+example SpecPerDefaultArity not-preferred 1: does not parse
+example SpecPerDefaultArity preferred 1: does not parse
+example SubjectAlias not-preferred 1: silent
+example SubjectAlias preferred 1: silent
+example SubjectCallInAssertion not-preferred 1: fires
+example SubjectCallInAssertion preferred 1: silent
+example TestDataAttribute not-preferred 1: fires
+example TestDataAttribute preferred 1: silent
+example TestDescription not-preferred 1: does not parse
+example TestDescription preferred 1: does not parse
+example TypeParentheses not-preferred 1: fires
+example TypeParentheses preferred 1: silent
+example UnmatchedStructReturn not-preferred 1: silent
+example UnmatchedStructReturn preferred 1: silent
+example UnmatchedStructUpdate not-preferred 1: fires
+example UnmatchedStructUpdate preferred 1: silent
+example VariantVariableName not-preferred 1: does not parse
+example VariantVariableName preferred 1: does not parse
+example WordListSigil not-preferred 1: fires
+example WordListSigil preferred 1: silent
+corpus AbbreviatedNames apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:213 Spell out `acc` in `acc`: write `accumulator`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/back_office.ex:168 Sort the keys alphabetically: `provider_code` comes after `message`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/back_office/params/order_search.ex:95 Sort the keys alphabetically: `valid?` comes after `changes`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/builder/link.ex:179 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/builder/link.ex:188 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/decorator/link.ex:26 Sort the keys alphabetically: `type` comes after `query`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/decorator/link.ex:32 Sort the keys alphabetically: `type` comes after `query`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/decorator/link.ex:38 Sort the keys alphabetically: `type` comes after `query`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/decorator/link.ex:45 Sort the keys alphabetically: `query` comes after `href`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/decorator/link.ex:45 Sort the keys alphabetically: `type` comes after `query`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/default/booking_brand.ex:48 Sort the keys alphabetically: `booking_id` comes after `booking_brand_code`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/default/builder/booking_status_links/charge_later.ex:70 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/default/builder/booking_status_links/default.ex:121 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/default/builder/booking_status_links/held_booking.ex:154 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/default/parser/booking.ex:380 Sort the keys alphabetically: `name` comes after `country_code`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/default/plug/brand_domain.ex:54 Sort the keys alphabetically: `origin_header` comes after `mapped_brand`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/default/plug/recheck_metadata.ex:60 Sort the keys alphabetically: `type` comes after `data`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/ops/adapter/zendesk.ex:270 Sort the keys alphabetically: `url` comes after `task_supervisor`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/ops/adapter/zendesk/params/booking_search.ex:66 Sort the keys alphabetically: `values` comes after `default`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/params/booking_search.ex:40 Sort the keys alphabetically: `values` comes after `default`.
+corpus AlphabeticalKeys apps/api/lib/api/processors/ops/params/booking_search.ex:45 Sort the keys alphabetically: `values` comes after `default`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office/parser/booking_test.exs:54 Sort the keys alphabetically: `type` comes after `charge`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office/parser/booking_test.exs:78 Sort the keys alphabetically: `type` comes after `charge`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office/parser/order_test.exs:20 Sort the keys alphabetically: `updated_at` comes after `provider_booking_id`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office/parser/payment_test.exs:52 Sort the keys alphabetically: `type` comes after `card`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office/parser/payment_test.exs:53 Sort the keys alphabetically: `card` comes after `apm_details`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office/parser/provider_booking_test.exs:120 Sort the keys alphabetically: `type` comes after `charge`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office/parser/provider_booking_test.exs:144 Sort the keys alphabetically: `type` comes after `charge`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office_test.exs:178 Sort the keys alphabetically: `payment_id` comes after `links`.
+corpus AlphabeticalKeys apps/api/test/api/processors/back_office_test.exs:544 Sort the keys alphabetically: `provider_code` comes after `message`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:174 Sort the keys alphabetically: `status` comes after `content_status`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:334 Sort the keys alphabetically: `status` comes after `content_status`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:377 Sort the keys alphabetically: `status` comes after `content_status`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:134 Sort the keys alphabetically: `status` comes after `redirect_url`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:148 Sort the keys alphabetically: `type` comes after `method`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:149 Sort the keys alphabetically: `method` comes after `href`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:159 Sort the keys alphabetically: `status` comes after `redirect_url`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:178 Sort the keys alphabetically: `type` comes after `data`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:185 Sort the keys alphabetically: `type` comes after `method`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:186 Sort the keys alphabetically: `method` comes after `href`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:191 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/deal_freeze_test.exs:149 Sort the keys alphabetically: `type` comes after `method`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/deal_freeze_test.exs:150 Sort the keys alphabetically: `method` comes after `href`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:89 Sort the keys alphabetically: `type` comes after `data`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:96 Sort the keys alphabetically: `status` comes after `redirect_url`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:106 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:129 Sort the keys alphabetically: `type` comes after `data`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:135 Sort the keys alphabetically: `token` comes after `mid`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/booking_test.exs:346 Sort the keys alphabetically: `type` comes after `charge`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/booking_test.exs:370 Sort the keys alphabetically: `type` comes after `charge`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:17 Sort the keys alphabetically: `offer_check` comes after `expected_offer_check`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:24 Sort the keys alphabetically: `offer_check` comes after `expected_offer_check`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:40 Sort the keys alphabetically: `offer_check` comes after `expected_offer_check`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:78 Sort the keys alphabetically: `offer_check` comes after `expected_offer_check`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:124 Sort the keys alphabetically: `offer_check` comes after `expected_offer_check`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:138 Sort the keys alphabetically: `offer_check` comes after `expected_offer_check`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:205 Sort the keys alphabetically: `offer_check` comes after `expected_offer_check`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:215 Sort the keys alphabetically: `to_currency` comes after `rate`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:216 Sort the keys alphabetically: `rate` comes after `inverse_rate`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:225 Sort the keys alphabetically: `to_currency` comes after `rate`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/parser/offer_check_test.exs:226 Sort the keys alphabetically: `rate` comes after `inverse_rate`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:30 Sort the keys alphabetically: `requestParam2` comes after `mid`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:125 Sort the keys alphabetically: `hotel_id` comes after `check_in`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:128 Sort the keys alphabetically: `rooms` comes after `customer`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:129 Sort the keys alphabetically: `id` comes after `first_name`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:90 Sort the keys alphabetically: `http_status` comes after `body`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:187 Sort the keys alphabetically: `http_status` comes after `body`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:22 Sort the keys alphabetically: `requestParam2` comes after `recheck_metadata_id`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:33 Sort the keys alphabetically: `recheck_metadata_id` comes after `params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:89 Sort the keys alphabetically: `recheck_metadata_id` comes after `params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:120 Sort the keys alphabetically: `recheck_metadata_id` comes after `params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:155 Sort the keys alphabetically: `recheck_metadata_id` comes after `params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:185 Sort the keys alphabetically: `recheck_metadata_id` comes after `params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default/support_token_test.exs:45 Sort the keys alphabetically: `support_token` comes after `expires_in`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:31 Sort the keys alphabetically: `field2` comes after `BoFH.Core.ChargeLater`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:614 Sort the keys alphabetically: `type` comes after `message`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:702 Sort the keys alphabetically: `remaining_freezes` comes after `account_id`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:837 Sort the keys alphabetically: `type` comes after `message`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1000 Sort the keys alphabetically: `tracking_attrs` comes after `search_id`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1047 Sort the keys alphabetically: `profile_key` comes after `profile`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1150 Sort the keys alphabetically: `profile_key` comes after `profile`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1230 Sort the keys alphabetically: `profile_key` comes after `profile`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1418 Sort the keys alphabetically: `profile_key` comes after `profile`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1430 Sort the keys alphabetically: `request_id` comes after `payment_params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1431 Sort the keys alphabetically: `payment_params` comes after `customer_account_params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1433 Sort the keys alphabetically: `origin_host` comes after `logger_metadata`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1508 Sort the keys alphabetically: `message` comes after `errors`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1525 Sort the keys alphabetically: `message` comes after `errors`.
+corpus AlphabeticalKeys apps/api/test/api/processors/default_test.exs:1602 Sort the keys alphabetically: `profile_key` comes after `profile`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk/params/event_payload_test.exs:38 Sort the keys alphabetically: `type` comes after `event`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:30 Sort the keys alphabetically: `id` comes after `confirmation_id`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:184 Sort the keys alphabetically: `start` comes after `end`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:185 Sort the keys alphabetically: `end` comes after `amount`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:197 Sort the keys alphabetically: `start` comes after `end`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:198 Sort the keys alphabetically: `end` comes after `amount`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:125 Sort the keys alphabetically: `refund` comes after `faq`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:129 Sort the keys alphabetically: `status` comes after `refunded_at`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:483 Sort the keys alphabetically: `min` comes after `max`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:491 Sort the keys alphabetically: `min` comes after `max`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:70 Sort the keys alphabetically: `valid?` comes after `params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:94 Sort the keys alphabetically: `valid?` comes after `params`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:111 Sort the keys alphabetically: `valid?` comes after `error`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:119 Sort the keys alphabetically: `valid?` comes after `error`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_test.exs:117 Sort the keys alphabetically: `id` comes after `hotel`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_test.exs:235 Sort the keys alphabetically: `id` comes after `hotel`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter/zendesk_test.exs:545 Sort the keys alphabetically: `url` comes after `task_supervisor`.
+corpus AlphabeticalKeys apps/api/test/api/processors/ops/adapter_test.exs:242 Sort the keys alphabetically: `email` comes after `check_out_after`.
+corpus AlphabeticalKeys apps/api/test/api/processors/partners_test.exs:9 Sort the keys alphabetically: `partner_id` comes after `booking_id`.
+corpus AlphabeticalKeys apps/api/test/api/processors/partners_test.exs:39 Sort the keys alphabetically: `partner_id` comes after `booking_id`.
+corpus AlphabeticalKeys apps/core/lib/core/booking/type/assisted/initialization.ex:38 Sort the keys alphabetically: `three_domain_secure` comes after `status`.
+corpus AlphabeticalKeys apps/core/lib/core/booking/type/assisted/prices_builder.ex:156 Sort the keys alphabetically: `type` comes after `charge`.
+corpus AlphabeticalKeys apps/core/lib/core/booking/type/assisted/prices_builder.ex:187 Sort the keys alphabetically: `type` comes after `hotel_fees`.
+corpus AlphabeticalKeys apps/core/lib/core/booking/type/merchant_of_record/check.ex:104 Sort the keys alphabetically: `pre_book_response` comes after `booking_params`.
+corpus AlphabeticalKeys apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:229 Sort the keys alphabetically: `offers_metadata` comes after `cancellation_penalties`.
+corpus AlphabeticalKeys apps/core/lib/core/booking/type/merchant_of_record/price_accuracy.ex:87 Sort the keys alphabetically: `pre_book_response` comes after `booking_params`.
+corpus AlphabeticalKeys apps/core/lib/core/booking/type/merchant_of_record/price_accuracy.ex:113 Sort the keys alphabetically: `offer_metadata` comes after `booking_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/check_test.exs:41 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/check_test.exs:70 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/check_test.exs:95 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/check_test.exs:113 Sort the keys alphabetically: `price_accuracy` comes after `pre_book_response_time`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/check_test.exs:134 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/finalization_test.exs:214 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/finalization_test.exs:231 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/finalization_test.exs:257 Sort the keys alphabetically: `offer_id` comes after `hotel_id`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/prices_builder_test.exs:68 Sort the keys alphabetically: `initialized_booking` comes after `finalized_booking`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/prices_builder_test.exs:69 Sort the keys alphabetically: `finalized_booking` comes after `chargeable_price`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/prices_builder_test.exs:85 Sort the keys alphabetically: `initialized_booking` comes after `finalized_booking`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/assisted/prices_builder_test.exs:86 Sort the keys alphabetically: `finalized_booking` comes after `chargeable_price`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/cancellation/common_test.exs:47 Sort the keys alphabetically: `content_status` comes after `cancellation_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/cancellation/common_test.exs:53 Sort the keys alphabetically: `status` comes after `provider_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/cancellation/common_test.exs:157 Sort the keys alphabetically: `cancellation_response` comes after `cancellation_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/bundle/initialization_test.exs:326 Sort the keys alphabetically: `expected_offer_check_params_error2` comes after `expected_offer_check_params_bundle`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:39 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:76 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:113 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:162 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:204 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:228 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:261 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:289 Sort the keys alphabetically: `pipeline` comes after `booking_initialization_params`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:372 Sort the keys alphabetically: `retail_currency` comes after `chargeable_currency`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/check_test.exs:676 Sort the keys alphabetically: `track_cancellation_policy_accuracy_result?` comes after `similar_offers_count`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:98 Sort the keys alphabetically: `currency_code` comes after `chargeable`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:153 Sort the keys alphabetically: `currency_code` comes after `chargeable`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:200 Sort the keys alphabetically: `provider_confirmation_id` comes after `booking_type`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:293 Sort the keys alphabetically: `currency_code` comes after `chargeable`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:314 Sort the keys alphabetically: `taxes` comes after `hotel_fees`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:317 Sort the keys alphabetically: `taxes` comes after `hotel_fees`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:320 Sort the keys alphabetically: `taxes` comes after `hotel_fees`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:323 Sort the keys alphabetically: `taxes` comes after `hotel_fees`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:128 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:162 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:188 Sort the keys alphabetically: `message` comes after `category`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:193 Sort the keys alphabetically: `type` comes after `fields`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:194 Sort the keys alphabetically: `fields` comes after `errors`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:214 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:264 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:286 Sort the keys alphabetically: `payment_method_type` comes after `credit_card`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:334 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:359 Sort the keys alphabetically: `payment_method_type` comes after `credit_card`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:404 Sort the keys alphabetically: `provider_code` comes after `operation`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:458 Sort the keys alphabetically: `currency_code` comes after `chargeable`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/initialization_sync_test.exs:74 Sort the keys alphabetically: `tracking_attrs` comes after `prices`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/initialization_sync_test.exs:106 Sort the keys alphabetically: `currency` comes after `amount`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:42 Sort the keys alphabetically: `start` comes after `end`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:43 Sort the keys alphabetically: `end` comes after `amount`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:765 Sort the keys alphabetically: `currency` comes after `amount`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/price_accuracy_test.exs:50 Sort the keys alphabetically: `total` comes after `breakdown`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/price_accuracy_test.exs:135 Sort the keys alphabetically: `total` comes after `breakdown`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:305 Sort the keys alphabetically: `type` comes after `taxes`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:328 Sort the keys alphabetically: `type` comes after `taxes`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:371 Sort the keys alphabetically: `prices` comes after `offer_metadata`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:385 Sort the keys alphabetically: `retail_price` comes after `offer_metadata`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:445 Sort the keys alphabetically: `net_price` comes after `chargeable_price`.
+corpus AlphabeticalKeys apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:521 Sort the keys alphabetically: `offer_metadata` comes after `not_a_net_price`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:80 Sort the fields alphabetically: `status` comes after `cancellation_policies`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:35 Sort the fields alphabetically: `type` comes after `penalty`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:54 Sort the fields alphabetically: `policies` comes after `coordinates`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees.ex:26 Sort the fields alphabetically: `optional` comes after `deposit`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees/deposit.ex:25 Sort the fields alphabetically: `description` comes after `amount`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price/hotel_fee.ex:28 Sort the fields alphabetically: `value` comes after `total`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price/hotel_fees.ex:25 Sort the fields alphabetically: `local_currency` comes after `breakdown`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room.ex:47 Sort the fields alphabetically: `name` comes after `amenities`.
+corpus AlphabeticalSchemaFields apps/api/lib/api/processors/ops/params/booking_search.ex:36 Sort the fields alphabetically: `sort` comes after `account_id`.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:36 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:37 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:38 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:61 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:62 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:63 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:81 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:82 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/back_office/parser/payment_test.exs:83 Assert the whole `payment_method` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:305 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:306 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:333 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:334 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/brand_domain_test.exs:128 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/brand_domain_test.exs:129 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/brand_domain_test.exs:178 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/brand_domain_test.exs:179 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/brand_domain_test.exs:211 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/brand_domain_test.exs:212 Assert the whole `conn.params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:41 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:42 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:64 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:65 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:110 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/double_bookings_checker_test.exs:111 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:101 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:102 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:198 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:199 Assert the whole `conn` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:51 Assert the whole `claims` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:52 Assert the whole `claims` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:53 Assert the whole `claims` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:54 Assert the whole `claims` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:55 Assert the whole `claims` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:88 Assert the whole `error` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:89 Assert the whole `error` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/default/support_token_test.exs:90 Assert the whole `error` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/params/event/user_identity_test.exs:23 Assert the whole `changeset` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/params/event/user_identity_test.exs:24 Assert the whole `changeset` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/params/event/user_identity_test.exs:35 Assert the whole `changeset` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/params/event/user_identity_test.exs:36 Assert the whole `changeset` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:138 Assert the whole `result` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:139 Assert the whole `result` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:167 Assert the whole `result` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:168 Assert the whole `result` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:178 Assert the whole `result` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk/response/booking_test.exs:179 Assert the whole `result` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:168 Assert the whole `timeline` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:169 Assert the whole `timeline` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:170 Assert the whole `timeline` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:171 Assert the whole `timeline` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:172 Assert the whole `timeline` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:73 Assert the whole `params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:74 Assert the whole `params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:75 Assert the whole `params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:76 Assert the whole `params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:97 Assert the whole `params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:98 Assert the whole `params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:99 Assert the whole `params` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:177 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:178 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:179 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:238 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:240 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:243 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:245 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:250 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:252 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:256 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:265 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:274 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:275 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:276 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:277 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:278 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:279 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:282 Assert the whole `room` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:283 Assert the whole `room` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:285 Assert the whole `room` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:295 Assert the whole `room` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:304 Assert the whole `room` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:326 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:327 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:328 Assert the whole `response` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:523 Assert the whole `response["price"]["hotelFees"]` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:525 Assert the whole `response["price"]["hotelFees"]` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:546 Assert the whole `response["hotel"]` with one `==`, not field by field.
+corpus AssertCompleteResult apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:547 Assert the whole `response["hotel"]` with one `==`, not field by field.
+corpus AssertCompleteResult apps/core/test/core/booking/type/assisted/check_test.exs:29 Assert the exception message too, not only its type.
+corpus AssertCompleteResult apps/core/test/core/booking/type/merchant_of_record/check_test.exs:31 Assert the exception message too, not only its type.
+corpus AssertCompleteResult apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:524 Assert the exception message too, not only its type.
+corpus AsyncTestCase apps/api/test/api/processors/default/plug/parallel_offer_check_during_booking_creation_test.exs:2 Use `ExUnit.Case` with `async: true`, or add a comment above that says why the tests cannot be async.
+corpus AsyncTestCase apps/api/test/api/processors/default/plug/parallel_offer_check_test.exs:2 Use `ExUnit.Case` with `async: true`, or add a comment above that says why the tests cannot be async.
+corpus AsyncTestCase apps/core/test/core/booking/type/assisted/initialization_sync_test.exs:2 Use `ExUnit.Case` with `async: true`, or add a comment above that says why the tests cannot be async.
+corpus BlankLineAfterDocExample apps/api/lib/api/processors/back_office/parser/booking.ex:30 Add an empty line after the last example, before the closing `"""`.
+corpus BlankLineAfterDocExample apps/api/lib/api/processors/back_office/parser/payment.ex:37 Add an empty line after the last example, before the closing `"""`.
+corpus BlankLineAfterDocExample apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:236 Add an empty line after the last example, before the closing `"""`.
+corpus CaseErrorPassthrough apps/api/lib/api/processors/default.ex:583 This `case` clause returns the matched error unchanged: use `with` and let the error fall through.
+corpus CaseErrorPassthrough apps/api/lib/api/processors/ops/adapter/zendesk.ex:126 This `case` clause returns the matched error unchanged: use `with` and let the error fall through.
+corpus CaseErrorPassthrough apps/core/lib/core/booking/type/cancellation/common.ex:158 This `case` clause returns the matched error unchanged: use `with` and let the error fall through.
+corpus CaseErrorPassthrough apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:281 This `case` clause returns the matched error unchanged: use `with` and let the error fall through.
+corpus CommonLogger apps/api/lib/api/processors/default.ex:769 Log through `BoFH.Common.Logger`, not `MetaLogger.error`: `require BoFH.Common.Logger` and call `Common.Logger.error` with the values as metadata.
+corpus CommonLogger apps/api/lib/api/processors/default.ex:779 Log through `BoFH.Common.Logger`, not `MetaLogger.log`: `require BoFH.Common.Logger` and call `Common.Logger.log` with the values as metadata.
+corpus CommonLogger apps/api/lib/api/processors/default/plug/acl_check.ex:117 Log through `BoFH.Common.Logger`, not `MetaLogger.log`: `require BoFH.Common.Logger` and call `Common.Logger.log` with the values as metadata.
+corpus CommonLogger apps/api/lib/api/processors/default/plug/offer_check_cache.ex:102 Log through `BoFH.Common.Logger`, not `MetaLogger.info`: `require BoFH.Common.Logger` and call `Common.Logger.info` with the values as metadata.
+corpus CommonLogger apps/api/lib/api/processors/default/plug/offer_check_cache.ex:112 Log through `BoFH.Common.Logger`, not `MetaLogger.info`: `require BoFH.Common.Logger` and call `Common.Logger.info` with the values as metadata.
+corpus CommonLogger apps/api/lib/api/processors/ops.ex:416 Log through `BoFH.Common.Logger`, not `MetaLogger.error`: `require BoFH.Common.Logger` and call `Common.Logger.error` with the values as metadata.
+corpus CommonLogger apps/core/lib/core/booking/type/cancellation/checker.ex:66 Log through `BoFH.Common.Logger`, not `MetaLogger.warning`: `require BoFH.Common.Logger` and call `Common.Logger.warning` with the values as metadata.
+corpus CommonLogger apps/core/lib/core/booking/type/cancellation/logger.ex:38 Log through `BoFH.Common.Logger`, not `MetaLogger.warning`: `require BoFH.Common.Logger` and call `Common.Logger.warning` with the values as metadata.
+corpus DescribeFunctionArity apps/api/test/api/processors/back_office_test.exs:276 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/back_office_test.exs:349 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/back_office_test.exs:407 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:42 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:103 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:260 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:477 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/parser/booking_test.exs:331 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:40 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:281 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:338 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/brand_domain_test.exs:183 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/brand_domain_test.exs:256 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/brand_domain_test.exs:409 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:21 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:125 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:29 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default/plug/recheck_metadata_test.exs:210 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default_test.exs:234 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default_test.exs:428 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default_test.exs:1092 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/default_test.exs:1164 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:47 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:228 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/ops/adapter/zendesk_test.exs:248 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/ops/adapter/zendesk_test.exs:295 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/ops/adapter/zendesk_test.exs:372 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/ops/adapter/zendesk_test.exs:449 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/api/test/api/processors/partners/parser/offer_check_test.exs:161 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DescribeFunctionArity apps/core/test/core/booking/type/cancellation/checker_test.exs:56 Name the `describe` block after one tested function as `name/arity`, and put the scenario in the test descriptions.
+corpus DocLineLength apps/api/lib/api/processors/default.ex:313 Doc line is 103 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default.ex:354 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default.ex:620 Doc line is 107 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default.ex:624 Doc line is 107 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/decorator/booking_status_metadata.ex:18 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/decorator/booking_status_metadata.ex:23 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/payment_methods_settings.ex:12 Doc line is 102 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/plug/parallel_offer_check.ex:8 Doc line is 105 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/plug/parallel_offer_check_during_booking_creation.ex:8 Doc line is 120 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/plug/parallel_offer_check_during_booking_creation.ex:9 Doc line is 119 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/plug/recheck_metadata.ex:6 Doc line is 100 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/default/plug/recheck_metadata.ex:7 Doc line is 101 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity_changed.ex:24 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity_created.ex:24 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:64 Doc line is 100 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:12 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:14 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:79 Doc line is 102 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/coordinates.ex:32 Doc line is 113 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees.ex:7 Doc line is 100 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees.ex:32 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees/deposit.ex:36 Doc line is 100 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price.ex:31 Doc line is 105 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price.ex:32 Doc line is 102 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price/hotel_fees.ex:40 Doc line is 110 characters, limit 98.
+corpus DocLineLength apps/api/lib/api/processors/parser/price.ex:38 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/cancellation/checker.ex:29 Doc line is 106 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/bundle/initialization.ex:134 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/check.ex:5 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/check.ex:342 Doc line is 114 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:115 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:120 Doc line is 99 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:188 Doc line is 103 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:196 Doc line is 103 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:204 Doc line is 103 characters, limit 98.
+corpus DocLineLength apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:23 Doc line is 104 characters, limit 98.
+corpus DocModuleName apps/api/lib/api/processors/back_office/params/order_search.ex:4 Write `#{inspect(BoFH.APIWeb.BackOffice.OrdersController)}` instead of `BoFH.APIWeb.BackOffice.OrdersController` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/back_office/parser/booking.ex:18 Write `#{inspect(BoFH.Entity.Booking.Billing)}` instead of `BoFH.Entity.Booking.Billing` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/back_office/parser/payment.ex:25 Write `#{inspect(BoFH.Entity.Payment.Method)}` instead of `BoFH.Entity.Payment.Method` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default.ex:338 Write `#{inspect(Core.Booking)}` instead of `Core.Booking` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default.ex:340 Write `#{inspect(Core.Booking)}` instead of `Core.Booking` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default.ex:344 Write `#{inspect(Core.Booking)}` instead of `Core.Booking` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/booking.ex:100 Write `#{inspect(BoFH.APIWeb.Default.Plug.BookingAccessVerifier)}` instead of `BoFH.APIWeb.Default.Plug.BookingAccessVerifier` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/booking_brand.ex:5 Write `#{inspect(BoFH.API.Processors.Default.Plug.BrandDomain)}` instead of `BoFH.API.Processors.Default.Plug.BrandDomain` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/booking_flow_metadata.ex:15 Write `#{inspect(Plug.Conn)}` instead of `Plug.Conn` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/booking_flow_metadata.ex:16 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/booking_flow_metadata.ex:23 Write `#{inspect(BoFH.APIWeb.Default.Helpers.BookingFlowMetadataNotFound)}` instead of `BoFH.APIWeb.Default.Helpers.BookingFlowMetadataNotFound` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/brand_domain.ex:6 Write `#{inspect(BoFH.Core.DomainBrandMappings.Lookup)}` instead of `BoFH.Core.DomainBrandMappings.Lookup` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/offer_check_cache.ex:6 Write `#{inspect(BoFH.Core.OfferCheckCache)}`: the `@moduledoc` comes before the aliases, so `OfferCheckCache` there is not the aliased module.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/recheck_metadata.ex:12 Write `#{inspect(Plug.Conn)}` instead of `Plug.Conn` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/recheck_metadata.ex:13 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/default/plug/recheck_metadata.ex:20 Write `#{inspect(BoFH.APIWeb.Default.Helpers.RecheckMetadataNotFound)}` instead of `BoFH.APIWeb.Default.Helpers.RecheckMetadataNotFound` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops.ex:7 Write `#{inspect(BoFH.API.Processors.Ops.Adapter)}` instead of `BoFH.API.Processors.Ops.Adapter` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops.ex:15 Write `#{inspect(BoFH.API.Processors.Ops.SupportToken)}` instead of `BoFH.API.Processors.Ops.SupportToken` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops.ex:20 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent)}` instead of `BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops.ex:36 Write `#{inspect(BoFH.API.Processors.Ops.Adapter)}` instead of `BoFH.API.Processors.Ops.Adapter` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter.ex:6 Write `#{inspect(BoFH.API.Processors.Ops.Pipeline)}` instead of `BoFH.API.Processors.Ops.Pipeline` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter.ex:18 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Default)}` instead of `BoFH.API.Processors.Ops.Adapter.Default` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/default.ex:3 Write `#{inspect(BoFH.API.Processors.Ops.Adapter)}` instead of `BoFH.API.Processors.Ops.Adapter` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/booking_cancellation.ex:30 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/booking_confirmation_email.ex:30 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/booking_retrieve.ex:29 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/booking_search.ex:78 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/ticket_detail.ex:3 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/ticket_detail.ex:23 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_detail.ex:3 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_detail.ex:23 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity.ex:3 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity.ex:39 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity_changed.ex:3 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity_changed.ex:24 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity_created.ex:3 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/params/event/user_identity_created.ex:24 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Params.EventPayload` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/response/booking.ex:40 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking.Flags)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking.Flags` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/response/booking.ex:43 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking.Hotel)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking.Hotel` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/response/booking/flags.ex:5 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk/response/booking/hotel.ex:5 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking)}` instead of `BoFH.API.Processors.Ops.Adapter.Zendesk.Response.Booking` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:3 Write `#{inspect(BoFH.API.Processors.Ops.Adapter)}` instead of `BoFH.API.Processors.Ops.Adapter` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:5 Write `#{inspect(BoFH.APIWeb.Ops.Config)}` instead of `BoFH.APIWeb.Ops.Config` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:9 Write `#{inspect(BoFH.API.Processors.Ops.Params.BookingConfirmationEmail)}` instead of `BoFH.API.Processors.Ops.Params.BookingConfirmationEmail` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:12 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.Default)}` instead of `BoFH.API.Processors.Ops.Adapter.Default` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:13 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent.Response.Booking)}` instead of `BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent.Response.Booking` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:14 Write `#{inspect(BoFH.API.Processors.Ops.Adapter)}` instead of `BoFH.API.Processors.Ops.Adapter` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:15 Write `#{inspect(BoFH.API.Processors.Ops.Adapter)}` instead of `BoFH.API.Processors.Ops.Adapter` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:20 Write `#{inspect(BoFH.APIWeb.Ops.Config)}` instead of `BoFH.APIWeb.Ops.Config` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/params/booking_search.ex:52 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:126 Write `#{inspect(BoVio.HotelAPIClient.Response.Hotel)}` instead of `BoVio.HotelAPIClient.Response.Hotel` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:12 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent.Response.Booking.Period)}`: the `@moduledoc` comes before the aliases, so `Period` there is not the aliased module.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:14 Write `#{inspect(BoFH.Core.CancellationPenalties.Refund)}` instead of `BoFH.Core.CancellationPenalties.Refund` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:58 Write `#{inspect(BoFH.Entity.CancellationPenalty)}` instead of `BoFH.Entity.CancellationPenalty` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/facility.ex:28 Write `#{inspect(BoFH.Core.HotelAPI)}` instead of `BoFH.Core.HotelAPI` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price/hotel_fees.ex:8 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent.Response.Booking.Price.HotelFee)}` instead of `BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent.Response.Booking.Price.HotelFee` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/builder.ex:18 Write `#{inspect(Ecto.Changeset)}` instead of `Ecto.Changeset` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/builder.ex:37 Write `#{inspect(BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent.Response.Booking.Hotel.Coordinates)}` instead of `BoFH.API.Processors.Ops.Adapter.ZendeskAIAgent.Response.Booking.Hotel.Coordinates` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params.ex:3 Write `#{inspect(BoFH.API.Processors.Ops)}` instead of `BoFH.API.Processors.Ops` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_cancellation.ex:3 Write `#{inspect(BoFH.API.Processors.Ops)}` instead of `BoFH.API.Processors.Ops` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_cancellation.ex:33 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_confirmation_email.ex:3 Write `#{inspect(BoFH.API.Processors.Ops)}` instead of `BoFH.API.Processors.Ops` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_confirmation_email.ex:26 Write `#{inspect(BoFH.Core.Notifications)}` instead of `BoFH.Core.Notifications` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_confirmation_email.ex:34 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_retrieve.ex:3 Write `#{inspect(BoFH.API.Processors.Ops)}` instead of `BoFH.API.Processors.Ops` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_retrieve.ex:34 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_search.ex:3 Write `#{inspect(BoFH.API.Processors.Ops)}` instead of `BoFH.API.Processors.Ops` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_search.ex:64 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/booking_search/sort.ex:37 Write `#{inspect(Ecto.Changeset)}` instead of `Ecto.Changeset` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/webhook.ex:3 Write `#{inspect(BoFH.API.Processors.Ops)}` instead of `BoFH.API.Processors.Ops` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/params/webhook.ex:30 Write `#{inspect(BoFH.Entity.Error)}` instead of `BoFH.Entity.Error` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/pipeline.ex:5 Write `#{inspect(BoVio.Common.Pipeline)}` instead of `BoVio.Common.Pipeline` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/pipeline.ex:8 Write `#{inspect(BoFH.API.Processors.Ops)}` instead of `BoFH.API.Processors.Ops` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/pipeline.ex:77 Write `#{inspect(BoFH.API.Processors.Ops.SupportToken)}` instead of `BoFH.API.Processors.Ops.SupportToken` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/pipeline.ex:237 Write `#{inspect(BoFH.API.Processors.Ops.SupportToken)}` instead of `BoFH.API.Processors.Ops.SupportToken` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/support_token.ex:5 Write `#{inspect(BoFH.APIWeb.Ops.AuthorizePlug)}` instead of `BoFH.APIWeb.Ops.AuthorizePlug` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/support_token.ex:6 Write `#{inspect(BoFH.Core.OTP.AccessToken)}` instead of `BoFH.Core.OTP.AccessToken` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/ops/support_token.ex:68 Write `#{inspect(Ecto.Changeset)}` instead of `Ecto.Changeset` in the doc.
+corpus DocModuleName apps/api/lib/api/processors/partners.ex:6 Write `#{inspect(BoFH.APIWeb.Partners.PartnerIdPlug)}` instead of `BoFH.APIWeb.Partners.PartnerIdPlug` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/assisted/cancellation.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Cancellation)}` instead of `BoFH.Core.Booking.Type.Cancellation` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/assisted/check.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Check)}` instead of `BoFH.Core.Booking.Type.Check` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/assisted/finalization.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Finalization)}` instead of `BoFH.Core.Booking.Type.Finalization` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/assisted/initialization.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Initialization)}` instead of `BoFH.Core.Booking.Type.Initialization` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/assisted/prices_builder.ex:24 Write `#{inspect(BoFH.Core.Offer.Assisted.PriceCalculator.LocalVatAppender)}` instead of `BoFH.Core.Offer.Assisted.PriceCalculator.LocalVatAppender` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/assisted/prices_builder.ex:25 Write `#{inspect(BoFH.Core.Offer.Builder.Prices)}` instead of `BoFH.Core.Offer.Builder.Prices` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/cancellation/common.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Cancellation)}` instead of `BoFH.Core.Booking.Type.Cancellation` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/cancellation.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Cancellation)}` instead of `BoFH.Core.Booking.Type.Cancellation` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/check.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Check)}` instead of `BoFH.Core.Booking.Type.Check` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/finalization.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Finalization)}` instead of `BoFH.Core.Booking.Type.Finalization` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/finalization/decorator.ex:13 Write `#{inspect(BoFH.Core.Booking.Type.MerchantOfRecord.PricesBuilder)}` instead of `BoFH.Core.Booking.Type.MerchantOfRecord.PricesBuilder` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/finalization/decorator.ex:16 Write `#{inspect(BoFH.Core.CancellationPenalties.PricingStrategy)}` instead of `BoFH.Core.CancellationPenalties.PricingStrategy` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/finalization/decorator.ex:19 Write `#{inspect(BoFH.Core.CancellationPenalties.CurrencyConversion)}` instead of `BoFH.Core.CancellationPenalties.CurrencyConversion` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/finalization/decorator.ex:24 Write `#{inspect(BoFH.Core.Decorator.BookingRetrieveResponse)}` instead of `BoFH.Core.Decorator.BookingRetrieveResponse` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:3 Write `#{inspect(BoFH.Core.Booking.Type.Initialization)}` instead of `BoFH.Core.Booking.Type.Initialization` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:18 Write `#{inspect(BoFH.Core.Offer)}` instead of `BoFH.Core.Offer` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:182 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:186 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:187 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:190 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:194 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:227 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:230 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:232 Write `#{inspect(Response.Price)}` instead of `Response.Price` in the doc.
+corpus DocModuleName apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:236 Write `#{inspect(BoFH.Core.Booking.Type.MerchantOfRecord.PricesBuilder)}` instead of `BoFH.Core.Booking.Type.MerchantOfRecord.PricesBuilder` in the doc.
+corpus FactoryTestData apps/api/test/api/processors/back_office/parser/booking_test.exs:53 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/back_office/parser/booking_test.exs:77 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/back_office/parser/provider_booking_test.exs:119 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/back_office/parser/provider_booking_test.exs:143 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/back_office_test.exs:34 Generate the value with the app's `Factory` helper, or add one, instead of `Faker`.
+corpus FactoryTestData apps/api/test/api/processors/back_office_test.exs:489 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/back_office_test.exs:547 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:135 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/default/builder/offer_check_links_test.exs:96 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/default/offer_test.exs:269 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/default/parser/booking_test.exs:345 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/default/parser/booking_test.exs:369 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/default/payment_methods_settings_test.exs:37 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/default/payment_methods_settings_test.exs:47 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/default/support_token_test.exs:24 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/api/test/api/processors/default_test.exs:1678 Generate the value with the app's `Factory` helper, or add one, instead of `Faker`.
+corpus FactoryTestData apps/api/test/api/processors/default_test.exs:1778 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:675 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:689 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:914 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/ops/adapter/zendesk_test.exs:171 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/api/test/api/processors/ops/adapter/zendesk_test.exs:234 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/assisted/finalization_test.exs:34 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/assisted/finalization_test.exs:266 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:33 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:189 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:238 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:241 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:259 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/bundle/initialization_test.exs:401 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/check_test.exs:792 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/check_test.exs:902 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/check_test.exs:906 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:16 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:18 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:138 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:186 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:245 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:246 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:28 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:526 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:586 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:204 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:365 Use `build_list/3` instead of a list of identical `build` calls.
+corpus FunctionBodyForm apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:346 Write this body with `do ... end`, it spans several lines.
+corpus FunctionBodyForm apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room/amenity.ex:52 Write this body with `do ... end`, it spans several lines.
+corpus FunctionBodyForm apps/api/test/api/processors/ops_test.exs:933 Write this body with `do ... end`, it spans several lines.
+corpus HeredocTestDescriptionBreaks apps/api/test/api/processors/default/booking_test.exs:32 Move this condition up to the line above: both fit in 98 columns. Break a heredoc test description only before the result.
+corpus HeredocTestDescriptionBreaks apps/core/test/core/retail_offer/pre_book_result_builder_test.exs:132 Move this condition up to the line above: both fit in 98 columns. Break a heredoc test description only before the result.
+corpus HeredocTestDescriptionBreaks apps/core/test/core/retail_offer/shadow/parser_test.exs:471 Move this condition up to the line above: both fit in 98 columns. Break a heredoc test description only before the result.
+corpus HeredocTestDescriptionBreaks apps/core/test/core/retail_offer/shadow/parser_test.exs:647 Move this condition up to the line above: both fit in 98 columns. Break a heredoc test description only before the result.
+corpus LiteralHeadPattern apps/api/lib/api/processors/back_office/params/order_search.ex:123 Move the value condition `nil` in the head of `validate_lowercase_email` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/back_office/parser/booking.ex:226 Move the value condition `nil` in the head of `maybe_put_charge` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/back_office/parser/provider_booking.ex:205 Move the value condition `nil` in the head of `maybe_put_charge` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:105 Move the value condition `:booking_finalization_async` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:114 Move the value condition `:charge_later_finalization` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:123 Move the value condition `:manage_booking` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:145 Move the value condition `:payment_methods_settings` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:154 Move the value condition `:payment_methods_settings` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:163 Move the value condition `:payment_redirect` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:170 Move the value condition `:payment_sessions` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:179 Move the value condition `:offer_check` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/builder/link.ex:188 Move the value condition `:bundle_check` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/default.ex:488 Move the value condition `use_saved: true` in the head of `request_payment` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/default/builder/offer_check_links.ex:56 Move the value condition `type: :payment_methods_settings` in the head of `build_links` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/default/parser/booking.ex:345 Move the value condition `nil` in the head of `maybe_put_charge` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/default/parser/payment_methods_settings.ex:71 Move the value condition `nil` in the head of `maybe_put_integration` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/default/plug/brand_domain.ex:115 Move the value condition `nil` in the head of `put_origin_host` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops.ex:314 Move the value condition `adapter_code: :zendesk_ai_agent` in the head of `maybe_track_outcome` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops.ex:364 Move the value condition `flow: :booking_confirmation_email` in the head of `flow_metadata` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops.ex:367 Move the value condition `flow: :booking_search` in the head of `flow_metadata` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops.ex:384 Move the value condition `email: nil` in the head of `recipient_overridden?` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:203 Move the value condition `:facilities` in the head of `get_source` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:212 Move the value condition `:hotel` in the head of `get_source` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:221 Move the value condition `:hotel_content` in the head of `get_source` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:223 Move the value condition `:room_contents` in the head of `get_source` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:185 Move the value condition `nil` in the head of `build` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:346 Move the value condition `booking_details?: true` in the head of `hotel_fees` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:372 Move the value condition `booking_details?: true` in the head of `build_rooms` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:394 Move the value condition `master_id: nil` in the head of `only_room_content` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:394 Move the value condition `name: nil` in the head of `only_room_content` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:394 Move the value condition `sanitized_name: nil` in the head of `only_room_content` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:123 Move the value condition `false` in the head of `type` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/timeline.ex:86 Move the value condition `source: :deal_freeze` in the head of `freeze_expires_at` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/timeline.ex:86 Move the value condition `status: :frozen` in the head of `freeze_expires_at` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/builder.ex:86 Move the value condition `nil` in the head of `put_list` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/api/lib/api/processors/parser/price.ex:114 Move the value condition `nil` in the head of `maybe_put_charge` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/assisted/check.ex:22 Move the value condition `booking_initialization_params: nil` in the head of `check` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/assisted/prices_builder.ex:187 Move the value condition `type: :chargeable_currency` in the head of `maybe_append_local_vat` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/assisted/prices_builder.ex:188 Move the value condition `type: :local_vat` in the head of `maybe_append_local_vat` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/cancellation/logger.ex:30 Move the value condition `status: :pending` in the head of `log_pending_cancellation` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/merchant_of_record/cancellation.ex:96 Move the value condition `:ok` in the head of `handle_response` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/merchant_of_record/cancellation.ex:97 Move the value condition `:skip` in the head of `handle_response` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/merchant_of_record/check.ex:32 Move the value condition `booking_initialization_params: nil` in the head of `check` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/merchant_of_record/check.ex:437 Move the value condition `:cancellation_policy_worse` in the head of `build_error_source` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/merchant_of_record/check.ex:440 Move the value condition `:price_mismatch` in the head of `build_error_source` to a `when` guard: name the argument and compare it there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/merchant_of_record/finalization.ex:153 Move the value condition `payment_method_type: :ideal` in the head of `maybe_mark_payment_already_captured` to a `when` guard: bind the struct (`%Struct{} = name`) and compare the field there.
+corpus LiteralHeadPattern apps/core/lib/core/booking/type/merchant_of_record/finalization/decorator.ex:214 Move the value condition `nil` in the head of `maybe_convert_retail_to_net_rates_currency` to a `when` guard: name the argument and compare it there.
+corpus MapUpdateIdiom apps/api/lib/api/processors/back_office.ex:206 Update the struct with `%{struct | key: value}`, not `%Module{struct | key: value}`.
+corpus MapUpdateIdiom apps/api/lib/api/processors/default/booking.ex:204 Update the struct with `%{struct | key: value}`, not `%Module{struct | key: value}`.
+corpus MapUpdateIdiom apps/api/lib/api/processors/default/booking_brand.ex:77 Update the struct with `%{struct | key: value}`, not `%Module{struct | key: value}`.
+corpus MapUpdateIdiom apps/api/lib/api/processors/ops/adapter/default.ex:61 Use `Map.put/3` to set one key, not `Map.merge/2` with a one-key map.
+corpus MapUpdateIdiom apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:100 Use `Map.put/3` to set one key, not `Map.merge/2` with a one-key map.
+corpus MapUpdateIdiom apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:79 Update the struct with `%{struct | key: value}`, not `%Module{struct | key: value}`.
+corpus MapUpdateIdiom apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:314 Use `Map.put/3` to set one key, not `Map.merge/2` with a one-key map.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/params/order_search.ex:126 The function `validate_lowercase_email/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/params/order_search.ex:134 The function `validate_exactly_one/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:91 The function `parse_billing/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:103 The function `parse_address/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:133 The function `parse_cancellation_policy/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:144 The function `parse_commission/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:157 The function `parse_customer/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:170 The function `parse_instructions/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:234 The function `parse_taxes/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:259 The function `parse_refund/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/booking.ex:290 The function `parse_guests/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/order.ex:55 The function `parse_currency_info/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/order.ex:61 The function `parse_payment/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/order.ex:69 The function `parse_review/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/payment.ex:66 The function `parse_apm_details/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/payment.ex:85 The function `parse_wallet/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:83 The function `parse_cancellation_policy/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:94 The function `parse_currency_info/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:101 The function `parse_data/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:108 The function `parse_data_rebooking/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:136 The function `parse_instructions/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:186 The function `parse_taxes/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:250 The function `parse_guests/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:261 The function `parse_supplier/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/provider_booking.ex:272 The function `parse_trader_information/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/room_content.ex:87 The function `parse_bedrooms/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/room_content.ex:91 The function `parse_images/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/back_office/parser/room_content.ex:95 The function `parse_area/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/decorator/link.ex:51 The function `decorate/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/decorator/booking_status_metadata/default.ex:73 The function `decorate/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/decorator/booking_status_metadata/held_booking.ex:35 The function `decorate/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:40 The function `parse_billing_address/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:160 The function `parse_billing/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:183 The function `parse_cancellation_policy/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:200 The function `round_currency_conversion_rate/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:211 The function `parse_customer/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:223 The function `parse_customer_support/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:233 The function `parse_instructions/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:246 The function `parse_offer_metadata/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:255 The function `parse_payment/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:268 The function `parse_method/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:284 The function `parse_card/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:356 The function `parse_taxes/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:374 The function `parse_provider_trader_information/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:388 The function `parse_refund/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:426 The function `parse_guests/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking.ex:437 The function `parse_cashback/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/booking_status_metadata.ex:44 The function `to_map/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/invoice.ex:96 The function `parse_guests/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:68 The function `parse_cashback/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:84 The function `parse_currency_conversion_rate/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:120 The function `parse_pay_at_hotel/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:135 The function `parse_provider_trader_information/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:159 The function `parse_room/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:177 The function `parse_amenities_list_tag/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:184 The function `parse_area/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:211 The function `parse_bed_configuration/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/parser/offer_check.ex:230 The function `parse_occupancy/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/default/plug/brand_domain.ex:114 The function `put_origin_host/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops.ex:356 The function `support_token_booking_id/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops.ex:361 The function `outcome_booking_id/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops.ex:374 The function `bookings_count/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops.ex:391 The function `error_type/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk/response/booking.ex:132 The function `set_account_id/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:272 The function `convert_to_user_currency/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:326 The function `holder/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:336 The function `total/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:342 The function `chargeable_total/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:354 The function `hotel_fees/3` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:369 The function `instructions/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:397 The function `only_room_content/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:116 The function `penalty/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:120 The function `zero/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/check_in.ex:93 The function `sapi/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/check_out.ex:87 The function `sapi_check_out_time/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:113 The function `sapi/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:119 The function `coordinates/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:125 The function `dining/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:142 The function `fees/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/coordinates.ex:51 The function `build/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees.ex:60 The function `build/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees/deposit.ex:57 The function `build/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/fees/deposit.ex:65 The function `amount/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel/key_collection.ex:68 The function `build/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/payment.ex:66 The function `method/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/payment.ex:69 The function `to_string_or_nil/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price/hotel_fees.ex:69 The function `build/3` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/price/hotel_fees.ex:87 The function `money/2` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/refund.ex:69 The function `build/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/refund.ex:76 The function `amount/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/refund.ex:83 The function `currency/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room.ex:104 The function `adults/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room.ex:115 The function `description/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room/bed_configuration.ex:72 The function `text/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room/max_occupancy.ex:54 The function `build/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/timeline.ex:89 The function `freeze_expires_at/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/timeline.ex:95 The function `refunded_at/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/builder.ex:86 The function `put_list/3` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/parser/price.ex:132 The function `parse_taxes/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/partners/parser/offer_check.ex:64 The function `parse_master_id/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/api/lib/api/processors/partners/parser/offer_check.ex:84 The function `rename_kids_rule/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/core/lib/core/booking/type/assisted/prices_builder.ex:125 The function `to_providers_price/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MaybePrefix apps/core/lib/core/booking/type/assisted/prices_builder.ex:165 The function `to_providers_local_vat_row/1` may do nothing: this clause returns `nil` or its argument unchanged. Start its name with `maybe_`.
+corpus MixedExtraction apps/api/lib/api/processors/default/builder/booking_status_links/default.ex:121 `metadata` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/api/lib/api/processors/default/builder/booking_status_links/held_booking.ex:154 `metadata` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:60 `pipeline` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:72 `pipeline` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/assisted/initialization.ex:32 `params` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/merchant_of_record/bundle/initialization.ex:88 `initialization_params1` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/merchant_of_record/bundle/initialization.ex:96 `booking_params` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/merchant_of_record/check.ex:173 `initialization_params` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/merchant_of_record/finalization.ex:85 `finalization_params` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:48 `initialization_params` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/merchant_of_record/initialization.ex:62 `booking_params` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MixedExtraction apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:245 `net_price` is destructured in the head and read again in the body: extract its values one way, all in the head or all in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:105 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:105 No pattern or guard of this clause needs `mid`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `mid` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:114 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:114 No pattern or guard of this clause needs `mid`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `mid` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:124 No pattern or guard of this clause needs `anonymous_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `anonymous_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:125 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:126 No pattern or guard of this clause needs `locale`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `locale` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:127 No pattern or guard of this clause needs `url`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `url` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:145 No pattern or guard of this clause needs `mid`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `mid` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:154 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:154 No pattern or guard of this clause needs `user_country`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `user_country` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:163 No pattern or guard of this clause needs `redirect_url`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `redirect_url` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:170 No pattern or guard of this clause needs `mid`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `mid` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:179 No pattern or guard of this clause needs `mid`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `mid` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:179 No pattern or guard of this clause needs `token`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `token` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:188 No pattern or guard of this clause needs `mid`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `mid` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/builder/link.ex:188 No pattern or guard of this clause needs `token`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `token` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/decorator/link.ex:26 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/decorator/link.ex:32 No pattern or guard of this clause needs `id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/decorator/link.ex:38 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/decorator/link.ex:45 No pattern or guard of this clause needs `href`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `href` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/decorator/link.ex:45 No pattern or guard of this clause needs `query`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `query` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default.ex:360 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default.ex:386 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default.ex:395 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/builder/booking_status_links/charge_later.ex:63 No pattern or guard of this clause needs `token`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `token` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/booking_flow_metadata.ex:52 No pattern or guard of this clause needs `booking_flow_metadata_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_flow_metadata_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/booking_flow_metadata.ex:52 No pattern or guard of this clause needs `params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `params` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/booking_flow_metadata.ex:79 No pattern or guard of this clause needs `params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `params` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/brand_domain.ex:73 No pattern or guard of this clause needs `bundle_params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `bundle_params` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/brand_domain.ex:79 No pattern or guard of this clause needs `params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `params` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/recheck_metadata.ex:54 No pattern or guard of this clause needs `params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `params` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/recheck_metadata.ex:54 No pattern or guard of this clause needs `recheck_metadata_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `recheck_metadata_id` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/default/plug/recheck_metadata.ex:71 No pattern or guard of this clause needs `params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `params` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/ops.ex:199 No pattern or guard of this clause needs `booking`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/ops.ex:200 No pattern or guard of this clause needs `support_token`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `support_token` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/ops.ex:229 No pattern or guard of this clause needs `booking`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room/amenity.ex:44 No pattern or guard of this clause needs `amenities`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `amenities` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room/amenity.ex:52 No pattern or guard of this clause needs `amenities`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `amenities` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/partners/parser/offer_check.ex:75 No pattern or guard of this clause needs `kids`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `kids` in the body.
+corpus MultiClauseHeadExtraction apps/api/lib/api/processors/partners/parser/offer_check.ex:75 No pattern or guard of this clause needs `rule`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `rule` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/assisted/prices_builder.ex:168 No pattern or guard of this clause needs `charge`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `charge` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/assisted/prices_builder.ex:169 No pattern or guard of this clause needs `total`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `total` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/cancellation/logger.ex:32 No pattern or guard of this clause needs `anonymous_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `anonymous_id` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/cancellation/logger.ex:33 No pattern or guard of this clause needs `booking_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_id` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/cancellation/logger.ex:34 No pattern or guard of this clause needs `hotel_id`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `hotel_id` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/cancellation/logger.ex:35 No pattern or guard of this clause needs `provider_code`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `provider_code` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/check.ex:357 No pattern or guard of this clause needs `net_price_params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `net_price_params` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/check.ex:358 No pattern or guard of this clause needs `offer_metadata`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `offer_metadata` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/check.ex:359 No pattern or guard of this clause needs `pre_book_response`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `pre_book_response` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/check.ex:391 No pattern or guard of this clause needs `net_price_params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `net_price_params` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/check.ex:392 No pattern or guard of this clause needs `offer_metadata`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `offer_metadata` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/check.ex:393 No pattern or guard of this clause needs `pre_book_response`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `pre_book_response` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/finalization.ex:168 No pattern or guard of this clause needs `error_details`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `error_details` in the body.
+corpus MultiClauseHeadExtraction apps/core/lib/core/booking/type/merchant_of_record/finalization.ex:170 No pattern or guard of this clause needs `booking_params`: in a multi-clause function, bind the whole argument (`%Struct{} = name`) and extract `booking_params` in the body.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:25 Name this parameter of `build_booking_retrieve_response`: `name :: Pipeline.t()`.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:26 Name this parameter of `build_booking_search_response`: `name :: Pipeline.t()`.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:27 Name this parameter of `handle_error`: `name :: Pipeline.t()`.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:28 Name this parameter of `parse_booking_cancellation_params`: `name :: Pipeline.t()`.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:29 Name this parameter of `parse_booking_confirmation_email_params`: `name :: Pipeline.t()`.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:30 Name this parameter of `parse_booking_retrieve_params`: `name :: Pipeline.t()`.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:31 Name this parameter of `parse_booking_search_params`: `name :: Pipeline.t()`.
+corpus NamedCallbackParameters apps/api/lib/api/processors/ops/adapter.ex:32 Name this parameter of `webhook`: `name :: Pipeline.t()`.
+corpus NestedCalls apps/api/lib/api/processors/back_office/params/order_search.ex:100 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/lib/api/processors/default/plug/brand_domain.ex:120 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:188 Three or more calls are nested here: use a pipe, a variable or a helper instead.
+corpus NestedCalls apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:170 Three or more calls are nested here: use a pipe, a variable or a helper instead.
+corpus NestedCalls apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/hotel.ex:102 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/lib/api/processors/ops/pipeline.ex:182 Three or more calls are nested here: use a pipe, a variable or a helper instead.
+corpus NestedCalls apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:198 Three or more calls are nested here: use a pipe, a variable or a helper instead.
+corpus NestedCalls apps/api/test/api/processors/ops/adapter_test.exs:106 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/test/api/processors/ops/adapter_test.exs:147 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/test/api/processors/ops/adapter_test.exs:188 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/test/api/processors/ops/adapter_test.exs:229 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/test/api/processors/ops/adapter_test.exs:247 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/api/test/api/processors/ops_test.exs:386 Three or more calls are nested here: use a pipe, a variable or a helper instead.
+corpus NestedCalls apps/core/lib/core/booking/type/merchant_of_record/check.ex:307 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/core/lib/core/retail_offer/parser.ex:197 A call is the first argument of another call here: use a pipe instead.
+corpus NestedCalls apps/core/lib/core/retail_offer/pre_book_result_builder.ex:87 A call is the first argument of another call here: use a pipe instead.
+corpus NestedConditional apps/api/lib/api/processors/default/plug/acl_check.ex:36 `if` is nested inside `case` in one function body: extract the inner block into a named private function.
+corpus NestedConditional apps/api/lib/api/processors/ops/adapter/zendesk.ex:145 `case` is nested inside `with` in one function body: extract the inner block into a named private function.
+corpus NestedConditional apps/api/lib/api/processors/ops/adapter/zendesk/response/booking.ex:287 `case` is nested inside `if` in one function body: extract the inner block into a named private function.
+corpus NestedConditional apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/builder.ex:50 `unless` is nested inside `case` in one function body: extract the inner block into a named private function.
+corpus OtherAppAlias apps/api/lib/api/processors/back_office/params/order_search.ex:14 Alias only the root of another app: replace `alias BoFH.Core.Params.CommonValidations` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/back_office/parser/booking.ex:7 Alias only the root of another app: replace `alias BoFH.Core.Response.MealPlan` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/back_office/parser/provider_booking.ex:8 Alias only the root of another app: replace `alias BoFH.Core.Response.MealPlan` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/default/otp.ex:8 Alias only the root of another app: replace `alias BoFH.Core.Params` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/default/parser/booking.ex:8 Alias only the root of another app: replace `alias BoFH.Core.CurrencyConversion` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/default/parser/booking.ex:9 Alias only the root of another app: replace `alias BoFH.Core.Response.MealPlan` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/default/plug/brand_domain.ex:34 Alias only the root of another app: replace `alias BoFH.Core.DomainBrandMappings.Lookup` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/default/plug/bundle_parallel_offer_check.ex:38 Alias only the root of another app: replace `alias BoFH.Core.SimilarOffers.Config` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/default/plug/offer_check_cache.ex:35 Alias only the root of another app: replace `alias BoFH.Core.Booking` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/default/plug/offer_check_cache.ex:36 Alias only the root of another app: replace `alias BoFH.Core.OfferCheckCache` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/cancellation_policy.ex:25 Alias only the root of another app: replace `alias BoFH.Core.CancellationPenalties.Refund` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/period.ex:15 Alias only the root of another app: replace `alias BoFH.Common.DateTimeFormatter` with `alias BoFH.Common` and write `Common.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/refund.ex:17 Alias only the root of another app: replace `alias BoFH.Common.DateTimeFormatter` with `alias BoFH.Common` and write `Common.` before each use.
+corpus OtherAppAlias apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/timeline.ex:23 Alias only the root of another app: replace `alias BoFH.Common.DateTimeFormatter` with `alias BoFH.Common` and write `Common.` before each use.
+corpus OtherAppAlias apps/api/test/api/processors/back_office/parser/provider_booking_test.exs:7 Alias only the root of another app: replace `alias BoFH.Entity.ProviderBooking.Data` with `alias BoFH.Entity` and write `Entity.` before each use.
+corpus OtherAppAlias apps/api/test/api/processors/default/plug/brand_domain_test.exs:10 Alias only the root of another app: replace `alias BoFH.Core.DomainBrandMappings.Cache` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/test/api/processors/default/support_token_test.exs:10 Alias only the root of another app: replace `alias BoFH.Core.OTP.AccessToken` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/api/test/api/processors/default/support_token_test.exs:11 Alias only the root of another app: replace `alias BoFH.Core.OTP.Config` with `alias BoFH.Core` and write `Core.` before each use.
+corpus OtherAppAlias apps/core/test/core/booking/type/assisted/prices_builder_test.exs:8 Alias only the root of another app: replace `alias BoFH.Providers.Response.HotelFees.Breakdown` with `alias BoFH.Providers` and write `Providers.` before each use.
+corpus PipeLinePerCall apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:175 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:180 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:212 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/refund.ex:74 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/default/parser/booking_test.exs:81 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:754 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:778 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:252 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:266 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:281 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:290 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:299 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:313 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:328 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:343 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:358 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:367 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:376 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:390 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:405 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:420 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:435 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:444 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:464 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:480 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:495 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/api/test/api/processors/ops/adapter/zendesk_test.exs:508 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:87 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:117 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:177 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:209 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:270 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:360 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:386 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:414 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:436 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:482 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:512 Break this pipe into one line per call, and start it with the bare first value.
+corpus PipeLinePerCall apps/core/test/core/retail_offer/offer_check_test.exs:589 Break this pipe into one line per call, and start it with the bare first value.
+corpus PublicFunctionDoc apps/api/lib/api/processors/back_office/parser/order.ex:69 Add a `@doc` to the public function `parse_review/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/decorator/link.ex:61 Add a `@doc` to the public function `build_manage_booking_href/2`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:44 Add a `@doc` to the public function `build_booking_retrieve_response/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:48 Add a `@doc` to the public function `build_booking_search_response/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:52 Add a `@doc` to the public function `handle_error/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:64 Add a `@doc` to the public function `parse_booking_cancellation_params/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:68 Add a `@doc` to the public function `parse_booking_confirmation_email_params/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:72 Add a `@doc` to the public function `parse_booking_retrieve_params/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:76 Add a `@doc` to the public function `parse_booking_search_params/1`, or `@doc false`.
+corpus PublicFunctionDoc apps/api/lib/api/processors/ops/adapter.ex:80 Add a `@doc` to the public function `webhook/1`, or `@doc false`.
+corpus RepeatedHeadBinding apps/api/lib/api/processors/ops/support_token.ex:97 `booking_id` is bound in 2 arguments in the head of `match_booking`: bind each value once and compare them in a `when` guard.
+corpus RepeatedHeadBinding apps/api/lib/api/processors/ops/support_token.ex:102 `brand_code` is bound in 2 arguments in the head of `match_booking`: bind each value once and compare them in a `when` guard.
+corpus RepeatedHeadBinding apps/api/lib/api/processors/ops/support_token.ex:116 `account_id` is bound in 2 arguments in the head of `match_account_id?`: bind each value once and compare them in a `when` guard.
+corpus SetupReturnValue apps/api/test/api/processors/back_office/decorator/booking_links_test.exs:102 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SetupReturnValue apps/api/test/api/processors/back_office/decorator/booking_links_test.exs:114 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SetupReturnValue apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:234 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SetupReturnValue apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:250 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SetupReturnValue apps/api/test/api/processors/default/builder/booking_status_links/deal_freeze_test.exs:212 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SetupReturnValue apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:214 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SetupReturnValue apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:230 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SetupReturnValue apps/api/test/api/processors/ops/adapter/zendesk_test.exs:533 Return `{:ok, key: value}` with only the keys the setup adds, not the changed context map.
+corpus SingleLineTestDescription apps/api/test/api/processors/builder/link_test.exs:130 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/booking_test.exs:155 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/booking_test.exs:390 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/builder/booking_retrieve_links_test.exs:544 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:166 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:148 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/offer_test.exs:176 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/booking_test.exs:155 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/booking_test.exs:166 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/booking_test.exs:220 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/booking_test.exs:256 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/booking_test.exs:265 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/booking_test.exs:287 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/offer_check_test.exs:73 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/offer_check_test.exs:165 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/parser/offer_check_test.exs:200 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:282 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/plug/booking_flow_metadata_test.exs:309 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/plug/brand_domain_test.exs:322 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/plug/parallel_offer_check_during_booking_creation_test.exs:52 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/plug/parallel_offer_check_during_booking_creation_test.exs:68 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/plug/parallel_offer_check_test.exs:52 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default/plug/parallel_offer_check_test.exs:68 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default_test.exs:265 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default_test.exs:459 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/api/test/api/processors/default_test.exs:675 Write the test description on one line: it fits in 98 columns.
+corpus SingleLineTestDescription apps/core/test/core/booking/type/merchant_of_record/bundle/initialization_test.exs:200 Write the test description on one line: it fits in 98 columns.
+corpus SpecPerDefaultArity apps/api/lib/api/processors/builder/link.ex:198 Add a `@spec` for `build_href/3`, an arity the default arguments expose.
+corpus SpecPerDefaultArity apps/api/lib/api/processors/decorator/link.ex:54 Add a `@spec` for `build_bookings_href/1`, an arity the default arguments expose.
+corpus SpecPerDefaultArity apps/core/lib/core/booking/type/cancellation/common.ex:47 Add a `@spec` for `retrieve_from_provider/2`, an arity the default arguments expose.
+corpus SpecPerDefaultArity apps/core/lib/core/booking/type/cancellation/common.ex:197 Add a `@spec` for `update_booking/1`, an arity the default arguments expose.
+corpus SpecPerDefaultArity apps/core/lib/core/booking/type/merchant_of_record/check.ex:352 Add a `@spec` for `track_offer_check/2`, an arity the default arguments expose.
+corpus SubjectCallInAssertion apps/api/test/api/processors/builder/link_test.exs:25 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/builder/link_test.exs:41 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/builder/booking_status_links/charge_later_test.exs:195 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:111 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:138 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/builder/booking_status_links/held_booking_test.exs:63 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:44 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:58 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:71 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:86 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:104 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:118 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:136 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:149 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/charge_later_test.exs:161 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:30 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:43 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:57 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:70 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:87 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:100 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:118 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:131 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/deal_freeze_test.exs:143 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/default_test.exs:45 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/default_test.exs:65 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/default_test.exs:91 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/default_test.exs:103 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/default_test.exs:117 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/default_test.exs:131 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/held_booking_test.exs:25 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/default/decorator/booking_status_metadata/held_booking_test.exs:39 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/partners/parser/offer_check_test.exs:17 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/partners/parser/offer_check_test.exs:42 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/partners/parser/offer_check_test.exs:60 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/partners/parser/offer_check_test.exs:85 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/partners/parser/offer_check_test.exs:104 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/api/test/api/processors/partners/parser/offer_check_test.exs:116 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/assisted/finalization_test.exs:210 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/assisted/finalization_test.exs:227 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/check_test.exs:436 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/check_test.exs:452 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/check_test.exs:479 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/check_test.exs:549 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/check_test.exs:565 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/check_test.exs:581 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:124 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:158 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:506 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:566 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:528 Put the function result on the left of `==` and the expected value on the right.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:584 Put the function result on the left of `==` and the expected value on the right.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:641 Put the function result on the left of `==` and the expected value on the right.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:376 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus SubjectCallInAssertion apps/core/test/core/booking/type/merchant_of_record/prices_builder_test.exs:516 Keep `) == expected` on the closing line of the `Subject` call: break its arguments, not the line after `==`.
+corpus TestDataAttribute apps/api/test/api/processors/back_office/decorator/booking_links_test.exs:8 Assign the test data in `setup` instead of the module attribute `@manage_url`.
+corpus TestDataAttribute apps/api/test/api/processors/default/booking_test.exs:14 Assign the test data in `setup` instead of the module attribute `@all_price_types`.
+corpus TestDataAttribute apps/api/test/api/processors/default/booking_test.exs:23 Assign the test data in `setup` instead of the module attribute `@allowed_price_types`.
+corpus TestDataAttribute apps/api/test/api/processors/default/plug/bundle_parallel_offer_check_test.exs:9 Assign the test data in `setup` instead of the module attribute `@fallback_component`.
+corpus TestDataAttribute apps/api/test/api/processors/ops_test.exs:34 Assign the test data in `setup` instead of the module attribute `@receive_timeout`.
+corpus TestDescription apps/core/test/core/booking/type/cancellation/common_test.exs:154 Write the test description as one string, not joined with `<>`. Use a heredoc with `\` line ends only when it does not fit in 98 columns.
+corpus TestDescription apps/core/test/core/booking/type/cancellation/logger_test.exs:20 Write the test description as one string, not joined with `<>`. Use a heredoc with `\` line ends only when it does not fit in 98 columns.
+corpus TestDescription apps/core/test/core/booking/type/cancellation/logger_test.exs:46 Write the test description as one string, not joined with `<>`. Use a heredoc with `\` line ends only when it does not fit in 98 columns.
+corpus TestDescription apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:47 Write the test description as one string, not joined with `<>`. Use a heredoc with `\` line ends only when it does not fit in 98 columns.
+corpus TypeParentheses apps/api/lib/api/processors/back_office.ex:257 Write the type `map` with parentheses: `map()`.
+corpus UnmatchedStructReturn apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/check_in.ex:68 `check_in` takes the `HotelAPIClient.Response.Hotel.CheckIn` that `hotel_api_check_in/1` returns but does not match it: `%HotelAPIClient.Response.Hotel.CheckIn{} = check_in = hotel_api_check_in(...)`.
+corpus UnmatchedStructReturn apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/check_out.ex:64 `check_out` takes the `HotelAPIClient.Response.Hotel.CheckOut` that `hotel_api_check_out/1` returns but does not match it: `%HotelAPIClient.Response.Hotel.CheckOut{} = check_out = hotel_api_check_out(...)`.
+corpus UnmatchedStructReturn apps/core/lib/core/booking/type/assisted/prices_builder.ex:66 `user_price` takes the `Providers.Response.Price` that `build_user_price/2` returns but does not match it: `%Providers.Response.Price{} = user_price = build_user_price(...)`.
+corpus UnmatchedStructReturn apps/core/lib/core/booking/type/merchant_of_record/check.ex:46 `decorated_initialization_params` takes the `Params.BookingInitialization` that `decorate_initialization_params/1` returns but does not match it: `%Params.BookingInitialization{} = decorated_initialization_params = decorate_initialization_params(...)`.
+corpus UnmatchedStructReturn apps/core/lib/core/booking/type/merchant_of_record/prices_builder.ex:57 `chargeable_price` takes the `Providers.Response.Price` that `build_price/2` returns but does not match it: `%Providers.Response.Price{} = chargeable_price = build_price(...)`.
+corpus UnmatchedStructReturn apps/core/lib/core/retail_offer/offer_check.ex:213 `offer_check` takes the `Response.OfferCheck` that `put_retail_offer_fields/2` returns but does not match it: `%Response.OfferCheck{} = offer_check = put_retail_offer_fields(...)`.
+corpus VariantVariableName apps/api/lib/api/processors/ops.ex:302 `params` holds a `Params.Webhook` but is named after `Params`. Name it after the struct, such as `webhook_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/default.ex:23 `params` holds a `Params.BookingCancellation` but is named after `Params`. Name it after the struct, such as `booking_cancellation_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/default.ex:32 `params` holds a `Params.BookingConfirmationEmail` but is named after `Params`. Name it after the struct, such as `booking_confirmation_email_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/default.ex:41 `params` holds a `Params.BookingRetrieve` but is named after `Params`. Name it after the struct, such as `booking_retrieve_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/default.ex:64 `params` holds a `Params.BookingSearch` but is named after `Params`. Name it after the struct, such as `booking_search_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/zendesk.ex:35 `params` holds a `Ops.Params.BookingCancellation` but is named after `Params`. Name it after the struct, such as `booking_cancellation_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/zendesk.ex:50 `params` holds a `Ops.Params.BookingConfirmationEmail` but is named after `Params`. Name it after the struct, such as `booking_confirmation_email_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/zendesk.ex:65 `params` holds a `Ops.Params.BookingRetrieve` but is named after `Params`. Name it after the struct, such as `booking_retrieve_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/zendesk.ex:85 `params` holds a `Ops.Params.BookingSearch` but is named after `Params`. Name it after the struct, such as `booking_search_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:96 `params` holds a `Ops.Params.BookingSearch` but is named after `Params`. Name it after the struct, such as `booking_search_params`.
+corpus VariantVariableName apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent.ex:132 `response` holds a `Response.Booking` but is named after `Response`. Name it after the struct, such as `booking_response`.
+corpus WordListSigil apps/api/lib/api/processors/default.ex:451 Write this list with `~w()`.
+corpus WordListSigil apps/api/lib/api/processors/default.ex:537 Write this list with `~w()`.
+corpus WordListSigil apps/api/lib/api/processors/default/plug/offer_check_cache.ex:118 Write this list with `~w()`.
+corpus WordListSigil apps/api/lib/api/processors/default/plug/offer_check_cache.ex:119 Write this list with `~w()`.
+corpus WordListSigil apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room/amenity.ex:47 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/back_office_test.exs:491 Write this list with `~w()a`.
+corpus WordListSigil apps/api/test/api/processors/default/booking_test.exs:724 Write this list with `~w()a`.
+corpus WordListSigil apps/api/test/api/processors/default/parser/payment_sessions_test.exs:16 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:643 Write this list with `~w()a`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:668 Write this list with `~w()a`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1354 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1421 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1456 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1504 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1509 Write this list with `~w()a`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1521 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1526 Write this list with `~w()a`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1559 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1605 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/default_test.exs:1648 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:243 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:326 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:900 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/ops/adapter/zendesk_ai_agent_test.exs:911 Write this list with `~w()`.
+corpus WordListSigil apps/api/test/api/processors/ops/pipeline_test.exs:20 Write this list with `~w()a`.
+corpus WordListSigil apps/api/test/api/processors/ops/pipeline_test.exs:21 Write this list with `~w()a`.
+corpus WordListSigil apps/core/test/core/booking/type/assisted/finalization_test.exs:32 Write this list with `~w()`.
+corpus WordListSigil apps/core/test/core/booking/type/merchant_of_record/finalization/decorator_test.exs:316 Write this list with `~w()a`.
+corpus AliasAs apps/api/lib/api/processors/default/plug/acl_check.ex:21 Avoid using the `:as` option with `alias`.
+corpus AliasAs apps/core/lib/core/booking/type/assisted/prices_builder.ex:7 Avoid using the `:as` option with `alias`.
+corpus AliasAs apps/core/lib/core/booking/type/cancellation/logger.ex:6 Avoid using the `:as` option with `alias`.
+corpus AliasAs apps/core/lib/core/booking/type/cancellation/logger.ex:7 Avoid using the `:as` option with `alias`.
+corpus SinglePipe apps/api/lib/api/processors/back_office.ex:171 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/lib/api/processors/default/parser/payment_methods_settings.ex:67 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/lib/api/processors/default/plug/brand_domain.ex:54 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/lib/api/processors/parser/price.ex:103 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/test/api/processors/back_office_test.exs:547 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:35 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:67 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/test/api/processors/default/plug/offer_check_cache_test.exs:213 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/api/test/api/processors/ops_test.exs:389 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/core/lib/core/booking/type/assisted/finalization.ex:64 Use a function call when a pipeline is only one function long.
+corpus SinglePipe apps/core/lib/core/booking/type/merchant_of_record/finalization/decorator.ex:138 Use a function call when a pipeline is only one function long.

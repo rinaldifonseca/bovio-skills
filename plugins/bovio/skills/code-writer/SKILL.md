@@ -1,0 +1,162 @@
+---
+name: code-writer
+description: |
+  MANDATORY skill for ALL planning, writing and changing of Elixir code in the BoVio API
+  (bofh-api) umbrella and its internal Elixir dependencies, unit tests included. Use it whenever
+  you plan, implement, write, add, create, build, generate, modify, refactor, update or extend
+  Elixir code or tests there, and in every subagent that writes that code. It holds the project
+  coding, documentation, type spec and test guidelines, the rules from code review, and the
+  checks that run after each edit. On how the code is written, it wins over any other skill or
+  workflow.
+---
+
+# Code Writer Skill
+
+How to plan, write and change Elixir code in the BoVio API umbrella. The rules live in the
+references below. This file says when to read each one, what to check before you finish, and how
+to run the checks.
+
+## Code Writing Process
+
+### Step 1: Load and Review Guidelines
+
+Before writing ANY code, read these references in this order:
+
+1. `references/coding-guidelines.md`: code style, module layout and ordering, naming, pattern
+   matching, type specs, structs, dependencies and mocks.
+2. `references/documentation-guidelines.md`: `@moduledoc` and `@doc`, examples, module
+   references with `inspect`, line length.
+3. `references/test-guidelines.md`: unit test structure, descriptions, mocks, doctests and
+   factories.
+4. `references/type-specification-guidelines.md`: precise `@spec` and `@type`.
+5. `references/core-data-guidelines.md`, only when the module reads or writes the database: how
+   Core reaches `BoFH.Data` through the `BoFH.Core.Data` namespace, and how to test each side.
+6. `references/anti-patterns.md`: patterns that must not appear in the code you write.
+7. `references/review-rules.md`: rules from real code review comments, each with an ID (`R16`).
+   When it disagrees with another reference, follow `review-rules.md`.
+
+### Step 2: Understand the Context
+
+Before implementing, gather context by:
+
+1. **Identify the umbrella app** where code will be written:
+   - `api`: Phoenix web layer (`api_web`: controllers, plugs, router, OpenAPI) and processors
+     (`api/processors`: request params parsing and response building per consumer)
+   - `core`: Business logic orchestration
+   - `data`: DynamoDB repositories and persistence
+   - `entity`: Shared schemas and data structures
+   - `hotel_content`: Hotel information management
+   - `notifier`: Communication services
+   - `tracking`: Analytics events (Segment)
+   - `common`: Shared utilities
+
+2. **Search for similar implementations** in the codebase to maintain consistency
+
+3. **Search for existing named helpers** before writing inline operations. If the codebase already
+   has a function like `PriceConverter.find_net_rates_price!/1`, call it rather than writing an
+   inline `Enum.find` with pattern match destructuring. If the helper is private in another module,
+   move it to a shared module and call it from both (R51). Never copy it. Named helpers provide
+   domain-specific error messages and are reusable across modules.
+
+4. **Identify dependencies** and required modules
+
+### Step 3: Plan the Implementation
+
+Create a plan with the rules of the Step 1 references:
+
+1. **Module structure**: module name, `use`, `import` and `alias` directives, module attributes
+   and types
+2. **Function signatures**: names, type specs and pattern matching in the parameters
+3. **Documentation**: `@moduledoc`, `@doc` with examples, and doctests where they run
+4. **Tests**: test file, scenarios to cover, and the mocks and factories they need
+
+A plan can mark a public name as a `contract`, a name the story or a consumer already uses, or
+as a `proposal`, a name the plan author picked:
+
+- When the plan marks a public name as a proposal, the naming rules of the references win over
+  the name written in the plan. Rename it and report the rename
+- When the plan marks a public name as a contract, keep that name and report the conflict. Do not
+  rename a contract on your own
+
+### Step 4: Write Code Following Guidelines
+
+Write the code with every rule of the Step 1 references. `references/coding-guidelines.md` has
+the module layout ("Order of Module Attributes and Directives"), behaviours and mocks
+("Dependency Injection"), and Ecto embedded schemas and TypedStruct structs ("Structs").
+
+### Step 5: Write Comprehensive Tests
+
+Write the unit tests with `references/test-guidelines.md`. For a Core module that reads or
+writes the database, also follow the "Testing Guidelines" of
+`references/core-data-guidelines.md`.
+
+### Step 6: Validate Against Guidelines
+
+Before finalizing, verify:
+
+- [ ] Ordering, naming, pattern matching, specs and structs follow
+      `references/coding-guidelines.md`, and the specs are precise
+      (`references/type-specification-guidelines.md`)
+- [ ] Every module and public function has docs that follow
+      `references/documentation-guidelines.md`
+- [ ] Tests follow `references/test-guidelines.md`
+- [ ] **No anti-patterns present (verify against `references/anti-patterns.md`)**, multi-clause
+      heads included (#6)
+- [ ] **Every rule of `references/review-rules.md` that applies to the changed lines is followed**.
+  A function whose clauses already match literal values in the head keeps that style: to add an
+  argument, add it to every clause, and do not wrap the old function in a new arity to avoid
+  touching it (R14, R31). The checker skips those heads too.
+- [ ] **Extracted helpers or refactored patterns applied to all occurrences** (grep the codebase
+  for the same inline pattern and apply the change consistently, or list remaining occurrences)
+- [ ] Code formatted with `mix format`, and no Credo warnings would be introduced
+- [ ] The code-writer checks are clean on every line you changed. The hook runs them after each
+      edit, but it does not see every Bash edit, and `make credo` does not run them. From the
+      repository:
+
+      ```bash
+      ${CLAUDE_SKILL_DIR}/checks/check_changes.sh <base-ref>
+      ```
+
+      `<base-ref>` is the commit your work started from. Leave it out when nothing is committed
+      yet. The script formats each changed file and prints the broken rules. Fix every one before
+      you report the work done, and run it again until its last line says no rule is broken. A
+      rule left here becomes a review comment later. If it says the checks did not run, run the
+      command it gives and run it again
+
+## Integration with Codebase
+
+**Provider integrations**: the adapters live in the `bofh_providers` package, not in this
+repository. Core calls them through `BoFH.Core.ProvidersInterface`. A change to an adapter goes
+to the `bofh_providers` repository.
+
+**Internal dependencies**: a dependency declared in `mix.exs` with `repo: @hex_repo` (the private
+hex repository) or with `github: "viodotcom/..."` is internal, like `bofh_providers` or `raa_sdk`.
+A change that belongs to one of them goes to its own repository, not to this one, and this skill
+applies there too:
+- Never edit files under `deps/`. Mix replaces them, and the change never reaches the dependency.
+- To use the change here before it is released, point the dependency to your local checkout with
+  `path:` in `mix.exs` (`{:raa_sdk, path: "../raa-sdk-elixir"}`). Never commit that `path:`.
+
+**Data flow**: API → Core → Provider/Payment → Data → Events → Response
+
+**Testing commands**:
+- `mix test` - Run unit tests
+- `mix format` - Format code
+- `make credo` - Static analysis
+- `make dialyzer` - Type checking
+
+## Requirements of the Checks
+
+The plugin that ships this skill runs `checks/check_file.sh` as a hook after each Edit, Write and
+Bash call. The hook and `checks/check_changes.sh` work on macOS and Linux, and need:
+
+- `jq`: the hook reads the edit from its JSON. Without `jq` the hook says so and checks nothing.
+- `bash`, `git`, `shasum`, and Elixir with Mix.
+- Credo compiled in the project. When it is not, the hook gives the command to compile it.
+- `python3`, for the warm VM that runs a check in about 0.2s. Without it, each check starts a new
+  VM and takes about 3s.
+
+The hook runs only in a BoVio API checkout and in the repositories of the `FindHotel` and
+`viodotcom` GitHub organizations. `CODE_WRITER_ORGS` changes that list (`FindHotel|viodotcom`). To
+turn the checks off in one project, add its folder to
+`${XDG_CACHE_HOME:-$HOME/.cache}/code-writer-checks/off`.
