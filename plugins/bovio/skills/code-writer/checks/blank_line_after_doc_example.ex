@@ -53,11 +53,11 @@ defmodule CodeWriter.Check.BlankLineAfterDocExample do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for %{first_line: first_line, lines: lines} <- DocBlocks.find(source_file),
         {offset, message} <- find_missing_lines(lines) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: first_line + offset,
         message: message,
         trigger: "iex>"

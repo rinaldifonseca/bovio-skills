@@ -34,11 +34,11 @@ defmodule CodeWriter.Check.SubjectAlias do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.unit_test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
 
       for {subject, body} <- test_modules(source_file),
           {line_number, written_name} <- subject_references(body, subject) do
-        format_issue(context,
+        format_issue(issue_meta,
           line_no: line_number,
           message:
             "Call the module under test through `Subject` " <>

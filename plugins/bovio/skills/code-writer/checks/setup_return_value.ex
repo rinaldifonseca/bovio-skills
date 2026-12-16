@@ -33,7 +33,7 @@ defmodule CodeWriter.Check.SetupReturnValue do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
       ast = SourceFile.ast(source_file)
       setup_names = setup_names(ast)
 
@@ -41,7 +41,7 @@ defmodule CodeWriter.Check.SetupReturnValue do
           last_expression = body |> statements() |> List.last(),
           message = message(last_expression, context_variable(parameter)),
           message != nil do
-        format_issue(context,
+        format_issue(issue_meta,
           line_no: expression_line(last_expression) || last_body_line(meta),
           message: message,
           trigger: "setup"

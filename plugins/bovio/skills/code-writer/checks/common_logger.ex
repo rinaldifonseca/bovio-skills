@@ -30,13 +30,13 @@ defmodule CodeWriter.Check.CommonLogger do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     ast = SourceFile.ast(source_file)
     loggers = direct_loggers(Credo.Code.prewalk(ast, &collect_marker/2, []))
 
     for {line_no, logger, function} <-
           Credo.Code.prewalk(ast, &collect_log_call(&1, &2, loggers), []) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_no,
         message:
           "Log through `BoFH.Common.Logger`, not `#{Enum.join(logger, ".")}.#{function}`: " <>

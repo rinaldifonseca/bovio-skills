@@ -36,7 +36,7 @@ defmodule CodeWriter.Check.MaybePrefix do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     ast = SourceFile.ast(source_file)
     callbacks = Credo.Code.prewalk(ast, &collect_callbacks/2, MapSet.new())
 
@@ -48,7 +48,7 @@ defmodule CodeWriter.Check.MaybePrefix do
         not String.ends_with?(Atom.to_string(name), ["?", "!"]),
         not recursive?(clauses, name, arity),
         %{head_meta: head_meta} <- Enum.take(Enum.filter(clauses, &does_nothing?/1), 1) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: head_meta[:line],
         message:
           "The function `#{name}/#{arity}` may do nothing: this clause returns `nil` or its " <>

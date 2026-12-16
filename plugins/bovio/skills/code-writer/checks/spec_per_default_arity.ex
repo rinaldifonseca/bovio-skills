@@ -29,13 +29,13 @@ defmodule CodeWriter.Check.SpecPerDefaultArity do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for statements <- Credo.Code.prewalk(source_file, &collect_module_bodies/2, []),
         specs = spec_arities(statements),
         {name, arity, line} <- default_arities(statements),
         {name, arity} not in specs do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line,
         message: "Add a `@spec` for `#{name}/#{arity}`, an arity the default arguments expose.",
         trigger: to_string(name)

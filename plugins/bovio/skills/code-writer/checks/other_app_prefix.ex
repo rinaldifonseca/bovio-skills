@@ -44,7 +44,7 @@ defmodule CodeWriter.Check.OtherAppPrefix do
 
   @spec issues(SourceFile.t(), Macro.t(), [atom()], keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, ast, own_roots, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     specs = Credo.Code.prewalk(ast, &collect_spec/2, %{})
 
     for [%{head_meta: head_meta, key: {name, _arity} = key} | _rest] <-
@@ -55,7 +55,7 @@ defmodule CodeWriter.Check.OtherAppPrefix do
         prefix = prefix(root),
         not String.contains?(Atom.to_string(name), prefix),
         prefixed_sibling?(specs, root) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: head_meta[:line],
         message:
           "The function `#{name}` returns a `BoFH.#{root}` struct: name it after that app, " <>

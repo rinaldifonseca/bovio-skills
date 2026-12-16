@@ -32,11 +32,11 @@ defmodule CodeWriter.Check.SameNameDifferentStructs do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for {variable, line_no, struct_names} <-
           Credo.Code.prewalk(source_file, &collect_conflicts/2, []) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_no,
         message: message(variable, struct_names),
         trigger: Atom.to_string(variable)

@@ -41,7 +41,7 @@ defmodule CodeWriter.Check.FunctionBodyForm do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     max_length = Params.get(params, :max_length, __MODULE__)
     source_lines = source_file |> SourceFile.source() |> String.split("\n")
 
@@ -53,7 +53,7 @@ defmodule CodeWriter.Check.FunctionBodyForm do
       token_metadata: true
     )
     |> find_definitions()
-    |> Enum.flat_map(&issues_for(&1, source_lines, max_length, context))
+    |> Enum.flat_map(&issues_for(&1, source_lines, max_length, issue_meta))
   end
 
   @spec find_definitions({:ok, Macro.t()} | {:error, term()}) :: [Macro.t()]
@@ -72,20 +72,20 @@ defmodule CodeWriter.Check.FunctionBodyForm do
 
   defp collect_definition(ast, definitions), do: {ast, definitions}
 
-  @spec issues_for(Macro.t(), [String.t()], pos_integer(), Context.t()) :: [Issue.t()]
-  defp issues_for({_definition, meta, [_head, [{_do, body}]]}, lines, max_length, context) do
+  @spec issues_for(Macro.t(), [String.t()], pos_integer(), IssueMeta.t()) :: [Issue.t()]
+  defp issues_for({_definition, meta, [_head, [{_do, body}]]}, lines, max_length, issue_meta) do
     cond do
       meta[:do] && fits_keyword_form?(meta, lines, max_length) ->
         [
           issue(
-            context,
+            issue_meta,
             meta,
             "Write this one-expression body with `, do:`, it fits in one line."
           )
         ]
 
       is_nil(meta[:do]) and keyword_body_spans_lines?(meta, body) ->
-        [issue(context, meta, "Write this body with `do ... end`, it spans several lines.")]
+        [issue(issue_meta, meta, "Write this body with `do ... end`, it spans several lines.")]
 
       true ->
         []
@@ -128,8 +128,8 @@ defmodule CodeWriter.Check.FunctionBodyForm do
 
   defp collect_line(ast, lines), do: {ast, lines}
 
-  @spec issue(Context.t(), keyword(), String.t()) :: Issue.t()
-  defp issue(context, meta, message) do
-    format_issue(context, line_no: meta[:line], message: message, trigger: "do")
+  @spec issue(IssueMeta.t(), keyword(), String.t()) :: Issue.t()
+  defp issue(issue_meta, meta, message) do
+    format_issue(issue_meta, line_no: meta[:line], message: message, trigger: "do")
   end
 end

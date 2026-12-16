@@ -39,7 +39,7 @@ defmodule CodeWriter.Check.UnmatchedStructUpdate do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for clauses <- source_file |> SourceFile.ast() |> FunctionClauses.functions(),
         %{arguments: arguments, body: body, head_meta: head_meta} <- clauses,
@@ -48,7 +48,7 @@ defmodule CodeWriter.Check.UnmatchedStructUpdate do
         {variable, line_no} <- bare_bindings(arguments, body, head_meta),
         variable in updated_variables,
         variable not in matched_variables do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_no,
         message:
           "`#{variable}` is updated with `%{#{variable} | ...}` but bound without its struct " <>

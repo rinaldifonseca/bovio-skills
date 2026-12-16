@@ -38,10 +38,10 @@ defmodule CodeWriter.Check.CaseErrorPassthrough do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for line_no <- Credo.Code.prewalk(source_file, &collect_passthrough/2, []) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_no,
         message:
           "This `case` clause returns the matched error unchanged: use `with` and let the " <>

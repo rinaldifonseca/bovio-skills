@@ -41,13 +41,13 @@ defmodule CodeWriter.Check.DocTableAlignment do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     source_lines = SourceFile.lines(source_file)
 
     for %{first_line: first_line, lines: lines} <- DocBlocks.find(source_file),
         table <- tables(Enum.slice(source_lines, first_line - 1, length(lines))),
         {line_no, source_line} <- first_misaligned_row(table) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_no,
         message:
           "Align the columns of this doc table: pad each cell to the width of its column, so " <>

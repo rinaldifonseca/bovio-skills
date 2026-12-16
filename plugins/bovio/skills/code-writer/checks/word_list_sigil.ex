@@ -28,7 +28,7 @@ defmodule CodeWriter.Check.WordListSigil do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     source_file
     |> SourceFile.source()
@@ -39,7 +39,7 @@ defmodule CodeWriter.Check.WordListSigil do
     )
     |> find_word_lists()
     |> Enum.map(fn {meta, sigil} ->
-      format_issue(context,
+      format_issue(issue_meta,
         column: meta[:column],
         line_no: meta[:line],
         message: "Write this list with `#{sigil}`.",

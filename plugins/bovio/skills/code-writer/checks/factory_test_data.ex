@@ -34,7 +34,7 @@ defmodule CodeWriter.Check.FactoryTestData do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
 
       source_file
       |> SourceFile.ast()
@@ -42,7 +42,7 @@ defmodule CodeWriter.Check.FactoryTestData do
       |> elem(1)
       |> Enum.reverse()
       |> Enum.map(fn {line_number, message} ->
-        format_issue(context, line_no: line_number, message: message, trigger: "Factory")
+        format_issue(issue_meta, line_no: line_number, message: message, trigger: "Factory")
       end)
     else
       []
@@ -85,10 +85,14 @@ defmodule CodeWriter.Check.FactoryTestData do
     do: "Generate the value with the app's `Factory` helper, or add one, instead of `Faker`."
 
   defp generator_message(~w(Ecto UUID)a, function, []) when function == :generate,
-    do: "Use `Factory.uuid/0`, or the domain ID helper, instead of `Ecto.UUID.generate/0`."
+    do:
+      "Use the app's `Factory` ID helper (`Factory.uuid/0` or a domain one), or add one, " <>
+        "instead of `Ecto.UUID.generate/0`."
 
   defp generator_message(~w(DateTime)a, function, []) when function == :utc_now,
-    do: "Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`."
+    do:
+      "Use the app's `Factory` time helper (`Factory.utc_now/0`), or add one, instead of " <>
+        "`DateTime.utc_now/0`."
 
   defp generator_message(_module, _function, _arguments), do: nil
 

@@ -32,10 +32,10 @@ defmodule CodeWriter.Check.DescribeFunctionArity do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.unit_test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
 
       for {line_number, name} <- describe_names(source_file), wrong_name?(name) do
-        format_issue(context,
+        format_issue(issue_meta,
           line_no: line_number,
           message:
             "Name the `describe` block after one tested function as `name/arity`, and put " <>

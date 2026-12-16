@@ -46,12 +46,16 @@ defmodule CodeWriter.Check.MultiClauseHeadExtraction do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for [_first, _second | _rest] = clauses <-
           FunctionClauses.functions(SourceFile.ast(source_file)),
         {line_no, variable, message} <- function_issues(Enum.map(clauses, &to_extractions/1)) do
-      format_issue(context, line_no: line_no, message: message, trigger: Atom.to_string(variable))
+      format_issue(issue_meta,
+        line_no: line_no,
+        message: message,
+        trigger: Atom.to_string(variable)
+      )
     end
   end
 

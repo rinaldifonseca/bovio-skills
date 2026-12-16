@@ -67,10 +67,10 @@ defmodule CodeWriter.Check.NestedCalls do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for {line_no, message} <- Credo.Code.prewalk(source_file, &collect_nested_call/2, []) do
-      format_issue(context, line_no: line_no, message: message, trigger: "")
+      format_issue(issue_meta, line_no: line_no, message: message, trigger: "")
     end
   end
 

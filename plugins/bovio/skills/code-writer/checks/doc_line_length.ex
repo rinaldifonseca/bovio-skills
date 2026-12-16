@@ -19,7 +19,7 @@ defmodule CodeWriter.Check.DocLineLength do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     max_length = Params.get(params, :max_length, __MODULE__)
     source_lines = SourceFile.lines(source_file)
 
@@ -27,7 +27,7 @@ defmodule CodeWriter.Check.DocLineLength do
         {line_number, source_line} <- Enum.slice(source_lines, first_line - 1, length(lines)),
         String.length(source_line) > max_length,
         not Regex.match?(@url, source_line) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_number,
         message: "Doc line is #{String.length(source_line)} characters, limit #{max_length}.",
         trigger: String.trim(source_line)

@@ -43,14 +43,14 @@ defmodule CodeWriter.Check.NegatedCondition do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     source_file
     |> Credo.Code.prewalk(&collect_negation/2, [])
     |> Enum.reverse()
     |> Enum.uniq_by(fn {line_no, _message, _trigger} -> line_no end)
     |> Enum.map(fn {line_no, message, trigger} ->
-      format_issue(context, line_no: line_no, message: message, trigger: trigger)
+      format_issue(issue_meta, line_no: line_no, message: message, trigger: trigger)
     end)
   end
 

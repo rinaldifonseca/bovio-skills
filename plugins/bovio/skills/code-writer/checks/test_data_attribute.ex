@@ -37,14 +37,14 @@ defmodule CodeWriter.Check.TestDataAttribute do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
       ast = SourceFile.ast(source_file)
       compile_time_attributes = compile_time_attributes(ast)
 
       for {name, meta} <- ast |> test_module_bodies() |> Enum.flat_map(&definitions/1),
           name not in @framework_attributes,
           name not in compile_time_attributes do
-        format_issue(context,
+        format_issue(issue_meta,
           line_no: meta[:line],
           message: "Assign the test data in `setup` instead of the module attribute `@#{name}`.",
           trigger: "@#{name}"

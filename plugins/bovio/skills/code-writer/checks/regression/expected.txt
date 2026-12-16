@@ -551,7 +551,7 @@ corpus FactoryTestData apps/api/test/api/processors/back_office/parser/provider_
 corpus FactoryTestData apps/api/test/api/processors/back_office/parser/provider_booking_test.exs:143 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/api/test/api/processors/back_office_test.exs:34 Generate the value with the app's `Factory` helper, or add one, instead of `Faker`.
 corpus FactoryTestData apps/api/test/api/processors/back_office_test.exs:489 Use `build_list/3` instead of a list of identical `build` calls.
-corpus FactoryTestData apps/api/test/api/processors/back_office_test.exs:547 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/api/test/api/processors/back_office_test.exs:547 Use the app's `Factory` time helper (`Factory.utc_now/0`), or add one, instead of `DateTime.utc_now/0`.
 corpus FactoryTestData apps/api/test/api/processors/default/builder/booking_status_links/default_test.exs:135 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/api/test/api/processors/default/builder/offer_check_links_test.exs:96 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/api/test/api/processors/default/offer_test.exs:269 Use `build_list/3` instead of a list of identical `build` calls.
@@ -559,7 +559,7 @@ corpus FactoryTestData apps/api/test/api/processors/default/parser/booking_test.
 corpus FactoryTestData apps/api/test/api/processors/default/parser/booking_test.exs:369 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/api/test/api/processors/default/payment_methods_settings_test.exs:37 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/api/test/api/processors/default/payment_methods_settings_test.exs:47 Use `build_list/3` instead of a list of identical `build` calls.
-corpus FactoryTestData apps/api/test/api/processors/default/support_token_test.exs:24 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/api/test/api/processors/default/support_token_test.exs:24 Use the app's `Factory` time helper (`Factory.utc_now/0`), or add one, instead of `DateTime.utc_now/0`.
 corpus FactoryTestData apps/api/test/api/processors/default_test.exs:1678 Generate the value with the app's `Factory` helper, or add one, instead of `Faker`.
 corpus FactoryTestData apps/api/test/api/processors/default_test.exs:1778 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/api/test/api/processors/ops/adapter/zendesk_ai_agent/response/booking_test.exs:675 Use `build_list/3` instead of a list of identical `build` calls.
@@ -574,7 +574,7 @@ corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_
 corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:238 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:241 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/core/test/core/booking/type/assisted/prices_builder_test.exs:259 Use `build_list/3` instead of a list of identical `build` calls.
-corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/bundle/initialization_test.exs:401 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/bundle/initialization_test.exs:401 Use the app's `Factory` time helper (`Factory.utc_now/0`), or add one, instead of `DateTime.utc_now/0`.
 corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/check_test.exs:792 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/check_test.exs:902 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/check_test.exs:906 Use `build_list/3` instead of a list of identical `build` calls.
@@ -587,7 +587,7 @@ corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/final
 corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:28 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:526 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/finalization_test.exs:586 Use `build_list/3` instead of a list of identical `build` calls.
-corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:204 Use `Factory.utc_now/0` instead of `DateTime.utc_now/0`.
+corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:204 Use the app's `Factory` time helper (`Factory.utc_now/0`), or add one, instead of `DateTime.utc_now/0`.
 corpus FactoryTestData apps/core/test/core/booking/type/merchant_of_record/initialization_test.exs:365 Use `build_list/3` instead of a list of identical `build` calls.
 corpus FunctionBodyForm apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking.ex:346 Write this body with `do ... end`, it spans several lines.
 corpus FunctionBodyForm apps/api/lib/api/processors/ops/adapter/zendesk_ai_agent/response/booking/room/amenity.ex:52 Write this body with `do ... end`, it spans several lines.

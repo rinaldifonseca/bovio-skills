@@ -29,12 +29,12 @@ defmodule CodeWriter.Check.NoBlankLineBetweenClauses do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     lines = source_file |> SourceFile.source() |> String.split("\n")
 
     for %{function: {name, arity}, line: line} <- Credo.Code.prewalk(source_file, &collect/2, []),
         blank_line_above?(lines, line) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line,
         message: "Remove the blank line between the clauses of `#{name}/#{arity}`.",
         trigger: to_string(name)

@@ -31,14 +31,14 @@ defmodule CodeWriter.Check.OtherAppAlias do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     ast = SourceFile.ast(source_file)
     own_roots = AppRoots.own(source_file.filename, ast)
 
     for {line_no, aliased, root} <- Credo.Code.prewalk(ast, &collect_alias/2, []),
         own_roots != [],
         root not in own_roots do
-      format_issue(context, line_no: line_no, message: message(aliased, root), trigger: "alias")
+      format_issue(issue_meta, line_no: line_no, message: message(aliased, root), trigger: "alias")
     end
   end
 

@@ -35,18 +35,18 @@ defmodule CodeWriter.Check.DocModuleName do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
-    written_names(source_file, context) ++ moduledoc_alias_issues(source_file, context)
+    written_names(source_file, issue_meta) ++ moduledoc_alias_issues(source_file, issue_meta)
   end
 
-  @spec written_names(SourceFile.t(), Context.t()) :: [Issue.t()]
-  defp written_names(source_file, context) do
+  @spec written_names(SourceFile.t(), IssueMeta.t()) :: [Issue.t()]
+  defp written_names(source_file, issue_meta) do
     for %{first_line: first_line, lines: lines} <- DocBlocks.find(source_file),
         {line, offset} <- Enum.with_index(lines),
         [module_name] <- Regex.scan(@module_name, line),
         Regex.match?(@lowercase_letter, module_name) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: first_line + offset,
         message: "Write `\#{inspect(#{module_name})}` instead of `#{module_name}` in the doc.",
         trigger: module_name
@@ -54,14 +54,14 @@ defmodule CodeWriter.Check.DocModuleName do
     end
   end
 
-  @spec moduledoc_alias_issues(SourceFile.t(), Context.t()) :: [Issue.t()]
-  defp moduledoc_alias_issues(source_file, context) do
+  @spec moduledoc_alias_issues(SourceFile.t(), IssueMeta.t()) :: [Issue.t()]
+  defp moduledoc_alias_issues(source_file, issue_meta) do
     source_file
     |> SourceFile.ast()
     |> Macro.prewalk([], &collect_module_references/2)
     |> elem(1)
     |> Enum.map(fn %{} = reference ->
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: reference.line,
         message:
           "Write `\#{inspect(#{reference.full_name})}`: the `@moduledoc` comes before the " <>
