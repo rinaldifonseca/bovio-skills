@@ -44,8 +44,7 @@ git -C "$tmp/bovio" remote add origin git@github.com:viodotcom/example.git
 echo '  "credo": {:hex, :credo, "1.7.12"},' > "$tmp/bovio/mix.lock"
 
 # One case per line: the folder of cwd in the event (- for an empty cwd), and yes when the line
-# must show. The hook starts in the empty folder. An empty cwd made the project walk run forever,
-# so that case must end too.
+# must show. The hook starts in the empty folder.
 while read -r name shown; do
   cwd=$tmp/$name
   [ "$name" = - ] && cwd=

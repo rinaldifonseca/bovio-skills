@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Prints the root of the BoVio project that holds DIR and exits 0, or exits 1 when DIR is in no
-# BoVio project. An empty DIR is the current folder. The code-writer checks and the SessionStart
-# hook both use it, so they agree on what a BoVio project is. Usage: bovio_project.sh DIR
+# BoVio project. An empty DIR is the current folder. Usage: bovio_project.sh DIR
 
 # dirname of an empty or relative path stops at `.`, never at /, and the walks below never end.
 dir=${1:-$PWD}

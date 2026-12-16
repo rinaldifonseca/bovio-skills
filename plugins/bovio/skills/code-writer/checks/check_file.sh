@@ -3,8 +3,6 @@
 # BASE (HEAD by default). Usage: check_file.sh FILE [BASE], or as a PostToolUse hook of Claude
 # Code, Codex or Grok, which sends the hook JSON on stdin. Exit 2 sends the findings to the model.
 
-# As a hook, check each file the tool call wrote. hook_files.jq finds them in the JSON of each
-# agent.
 if [ -z "$1" ]; then
   # Codex shows the stderr of exit 2 in place of the apply_patch result, so the model can think
   # the patch failed and apply it again.
@@ -58,9 +56,9 @@ api_only="--ignore-checks CommonLogger,OtherApp"
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/code-writer-checks
 off=$cache/off
 # The Codex sandbox can read the cache folder but not write it, and `mkdir -p` passes on a folder
-# that exists, so the test is a real write. There the checks write in $TMPDIR, and build.sh and
-# warm.py follow through XDG_CACHE_HOME. The warm VM stays off: in $TMPDIR its socket path is too
-# long on macOS, and on Linux the sandbox blocks Unix sockets.
+# that exists, so the test is a real write. build.sh and warm.py follow XDG_CACHE_HOME. The warm
+# VM stays off: in $TMPDIR its socket path is too long on macOS, and on Linux the sandbox blocks
+# Unix sockets.
 writable=1
 if ! { mkdir -p "$cache" && touch "$cache/hook.log"; } 2> /dev/null; then
   export XDG_CACHE_HOME=${TMPDIR:-/tmp} CODE_WRITER_WARM=0
