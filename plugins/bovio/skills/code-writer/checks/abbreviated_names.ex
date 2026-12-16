@@ -37,11 +37,11 @@ defmodule CodeWriter.Check.AbbreviatedNames do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     {rest, scopes} = Macro.prewalk(SourceFile.ast(source_file), [], &take_scope/2)
 
     for scope <- [rest | scopes], {name, line_no} <- bad_names(scope) do
-      format_issue(context, line_no: line_no, message: message(name), trigger: name)
+      format_issue(issue_meta, line_no: line_no, message: message(name), trigger: name)
     end
   end
 

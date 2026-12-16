@@ -49,7 +49,7 @@ defmodule CodeWriter.Check.LiteralHeadPattern do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     lines = SourceFile.lines(source_file)
     one_argument? = Params.get(params, :one_argument, __MODULE__)
 
@@ -58,7 +58,7 @@ defmodule CodeWriter.Check.LiteralHeadPattern do
         one_argument? or not lookup?(clauses),
         clause <- clauses,
         {line_no, text, message} <- conditions(clause, lines, one_argument?) do
-      format_issue(context, line_no: line_no, message: message, trigger: text)
+      format_issue(issue_meta, line_no: line_no, message: message, trigger: text)
     end
   end
 

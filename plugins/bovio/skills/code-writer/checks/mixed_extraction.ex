@@ -37,13 +37,13 @@ defmodule CodeWriter.Check.MixedExtraction do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for [clause] <- FunctionClauses.functions(SourceFile.ast(source_file)),
         variable <- destructured_variables(clause.arguments),
         variable not in bound_names(binding_patterns(clause.body)),
         [line_no | _later_line_nos] <- [field_reads(clause.body, variable)] do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_no,
         message:
           "`#{variable}` is destructured in the head and read again in the body: extract its " <>

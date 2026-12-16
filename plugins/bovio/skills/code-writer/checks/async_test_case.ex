@@ -28,13 +28,13 @@ defmodule CodeWriter.Check.AsyncTestCase do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.unit_test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
       lines = SourceFile.lines(source_file)
 
       for {:use, meta, [case_alias | options]} <- case_uses(source_file),
           async_option(options) == false,
           not commented?(lines, meta[:line]) do
-        format_issue(context,
+        format_issue(issue_meta,
           line_no: meta[:line],
           message:
             "Use `#{Macro.to_string(case_alias)}` with `async: true`, or add a comment above " <>

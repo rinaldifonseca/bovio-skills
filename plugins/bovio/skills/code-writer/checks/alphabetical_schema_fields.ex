@@ -45,7 +45,7 @@ defmodule CodeWriter.Check.AlphabeticalSchemaFields do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     source_file
     |> SourceFile.source()
@@ -55,7 +55,7 @@ defmodule CodeWriter.Check.AlphabeticalSchemaFields do
       token_metadata: true
     )
     |> find_field_lists()
-    |> Enum.flat_map(&issues_for(&1, context))
+    |> Enum.flat_map(&issues_for(&1, issue_meta))
   end
 
   @spec find_field_lists({:ok, Macro.t()} | {:error, term()}) :: [[field()]]
@@ -116,12 +116,12 @@ defmodule CodeWriter.Check.AlphabeticalSchemaFields do
 
   defp key_column?(_argument), do: false
 
-  @spec issues_for([field()], Context.t()) :: [Issue.t()]
-  defp issues_for(fields, context) do
+  @spec issues_for([field()], IssueMeta.t()) :: [Issue.t()]
+  defp issues_for(fields, issue_meta) do
     for [field, next_field] <- Enum.chunk_every(fields, 2, 1, :discard),
         message = message(field, next_field),
         message != nil do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: field.line,
         message: message,
         trigger: field.name || "timestamps"

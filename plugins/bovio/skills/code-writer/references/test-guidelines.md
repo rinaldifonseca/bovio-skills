@@ -1,12 +1,11 @@
 # Test Guidelines
 
-[ExUnit][1] is the recommended unit testing framework to be used. Tests mock through `BoFH.Mock`:
-they `import BoFH.Mock` and `setup :verify_on_exit!`, never Mox or Mimic directly. A plain module
-is mocked with [Mimic][5]: add it to `modules_to_mock` in the app's `test/test_helper.exs`. A
-behaviour (a module that talks to an external system or must change per environment) is mocked
-with [Mox][2] in the app's `test/support/mocks.ex`. That file only sets up the Mox mocks; the
-shared `assert_*` and `expect_*` helpers that tests call live in the modules of
-`test/support/mocks/` (`Mocks.External.Data`).
+[ExUnit][1] is the recommended unit testing framework to be used. Mock with the setup the project
+already has: read its `test/test_helper.exs` and `test/support/` before you write a mock. A plain
+module is mocked with [Mimic][5], and a behaviour (a module that talks to an external system or
+must change per environment) with [Mox][2], each with the project's setup. Shared `assert_*` and
+`expect_*` helpers live in `test/support/`. In the BoVio API, tests mock through `BoFH.Mock`:
+`bovio-api.md` says how.
 
 ## Unit Tests
 
@@ -106,9 +105,10 @@ end
 - A new `.ex` file gets its `_test.exs`. When you rename or remove a public function, update or
   remove its tests.
 - For mocks (R29):
-  - Use or add the shared `assert_*` and `expect_*` helpers in `test/support/mocks/`
-    (`Mocks.External.Data`, `Mocks.External.Tracking`, `Mocks.CurrencyRates`). Search
-    `apps/*/test/support/mocks/` before you write a raw `expect` or a local `expect_*` helper.
+  - Use or add the shared `assert_*` and `expect_*` helpers of the project (in the BoVio API,
+    `Mocks.External.Data`, `Mocks.External.Tracking`, `Mocks.CurrencyRates`). Search
+    `test/support/` (`apps/*/test/support/` in an umbrella) before you write a raw `expect` or a
+    local `expect_*` helper.
     Pick the highest-level helper that still runs the code under test, and give it the value that
     function returns (the converted `{:error, expected_error}`, not the raw client error). A
     partial check inside a raw `expect`, such as `refute Map.has_key?(params, :currency_info)`, is
@@ -122,7 +122,7 @@ end
 
 Write a description with a condition as `when <condition>, <result>` (R01), for example
 `test "when tax rules are applied, returns prices with taxes" do`. Integration tests
-(`apps/api/integration/`) follow the same format.
+(`apps/api/integration/` in the BoVio API) follow the same format.
 
 - A condition written as `with ...` or `without ...` takes the `when` form too, and so does a
   condition hidden after the result (see the example below).
@@ -330,25 +330,9 @@ the others with `doctest Subject, except: [name: arity]`. When no example runs, 
 
 ## Factories
 
-Factories are located in `apps/{app_name}/test/support/factory/` directories, organized by
-domain:
-
-```text
-apps/core/test/support/factory/
-├── entity/           # Entity struct factories (Booking, Invoice, etc.)
-├── params/           # Params struct factories (Booking, Payment, etc.)
-├── events/           # Event factories
-├── data/             # Data schema factories
-└── ...
-```
-
-### Key Factories
-
-| Factory Module         | Usage                                  | Builds                   |
-|------------------------|----------------------------------------|--------------------------|
-| Factory.Params.Booking | Factory.Params.Booking.build(:booking) | BoFH.Core.Params.Booking |
-| Factory.Entity.Booking | Factory.Entity.Booking.build(:booking) | BoFH.Entity.Booking      |
-| Factory.Entity.Invoice | Factory.Entity.Invoice.build(:invoice) | BoFH.Entity.Invoice      |
+Factories are in `test/support/factory/` (`apps/{app_name}/test/support/factory/` in an
+umbrella), one folder per domain. Find the factory of a struct there before you build the struct
+by hand. The factories of the BoVio API are in `bovio-api.md`.
 
 ### Factory Library
 
@@ -359,22 +343,5 @@ standard functions:
 - `build(:factory_name, attrs)` - builds with overrides
 - `build_list(n, :factory_name)` - builds list of n structs
 
-### Example Usage in Tests
-
-```elixir
-alias BoFH.Core.Test.Factory
-
-# Params.Booking
-booking_params = Factory.Params.Booking.build(:booking, fulfillment_date: nil, refundable: true)
-
-# Entity.Booking
-booking = Factory.Entity.Booking.build(:booking, refundable: false)
-```
-
-When writing tests in this codebase:
-
-- Use `Factory.Params.Booking.build(:booking)` for Params.Booking structs
-- Use `Factory.Entity.Booking.build(:booking)` for Entity.Booking structs
-- Factories are in `apps/{app}/test/support/factory/{domain}/`
-- Pass only the fields the test depends on to `build/2`:
-  `Factory.Entity.Booking.build(:booking, status: :confirmed)`
+Pass only the fields the test depends on to `build/2`:
+`Factory.Entity.Booking.build(:booking, status: :confirmed)`.

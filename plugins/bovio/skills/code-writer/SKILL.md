@@ -1,20 +1,21 @@
 ---
 name: code-writer
 description: |
-  MANDATORY skill for ALL planning, writing and changing of Elixir code in the BoVio API
-  (bofh-api) umbrella and its internal Elixir dependencies, unit tests included. Use it whenever
-  you plan, implement, write, add, create, build, generate, modify, refactor, update or extend
-  Elixir code or tests there, and in every subagent that writes that code. It holds the project
-  coding, documentation, type spec and test guidelines, the rules from code review, and the
+  MANDATORY skill for ALL planning, writing and changing of Elixir code in BoVio projects: the
+  BoVio API (bofh-api), its internal dependencies, and every other Elixir app or library of the
+  BoVio team (the FindHotel and viodotcom GitHub organizations), unit tests included. Use it
+  whenever you plan, implement, write, add, create, build, generate, modify, refactor, update or
+  extend Elixir code or tests there, and in every subagent that writes that code. It holds the
+  team coding, documentation, type spec and test guidelines, the rules from code review, and the
   checks that run after each edit. On how the code is written, it wins over any other skill or
   workflow.
 ---
 
 # Code Writer Skill
 
-How to plan, write and change Elixir code in the BoVio API umbrella. The rules live in the
-references below. This file says when to read each one, what to check before you finish, and how
-to run the checks.
+How to plan, write and change Elixir code in BoVio projects. The rules live in the references
+below. This file says when to read each one, what to check before you finish, and how to run the
+checks.
 
 ## Code Writing Process
 
@@ -29,26 +30,26 @@ Before writing ANY code, read these references in this order:
 3. `references/test-guidelines.md`: unit test structure, descriptions, mocks, doctests and
    factories.
 4. `references/type-specification-guidelines.md`: precise `@spec` and `@type`.
-5. `references/core-data-guidelines.md`, only when the module reads or writes the database: how
-   Core reaches `BoFH.Data` through the `BoFH.Core.Data` namespace, and how to test each side.
-6. `references/anti-patterns.md`: patterns that must not appear in the code you write.
-7. `references/review-rules.md`: rules from real code review comments, each with an ID (`R16`).
+5. `references/anti-patterns.md`: patterns that must not appear in the code you write.
+6. `references/review-rules.md`: rules from real code review comments, each with an ID (`R16`).
    When it disagrees with another reference, follow `review-rules.md`.
+7. Only in a BoVio API checkout (it has `apps/core/`): `references/bovio-api.md`, its apps,
+   mocks, factories and logger, and `references/core-data-guidelines.md` when a Core module reads
+   or writes the database.
+
+The rules come from reviews of the BoVio API, so their examples name its modules (`BoFH.Mock`,
+`Factory.Entity.*`, `BoFH.Common.Logger`, `Entity.Error`, `Test.Assert`). In another project,
+apply each rule with the module of that project that does the same job. When the project has
+none, do what its sibling modules do.
 
 ### Step 2: Understand the Context
 
 Before implementing, gather context by:
 
-1. **Identify the umbrella app** where code will be written:
-   - `api`: Phoenix web layer (`api_web`: controllers, plugs, router, OpenAPI) and processors
-     (`api/processors`: request params parsing and response building per consumer)
-   - `core`: Business logic orchestration
-   - `data`: DynamoDB repositories and persistence
-   - `entity`: Shared schemas and data structures
-   - `hotel_content`: Hotel information management
-   - `notifier`: Communication services
-   - `tracking`: Analytics events (Segment)
-   - `common`: Shared utilities
+1. **Learn the project**: its layout (an umbrella with `apps/*`, or one app), its `CLAUDE.md` or
+   `AGENTS.md`, its `.formatter.exs` and `.credo.exs`, and in `test/support/` its mocks,
+   factories and assert helpers. Find its logger and its error type. In an umbrella, identify
+   the app where the code goes. In the BoVio API, `references/bovio-api.md` has these facts.
 
 2. **Search for similar implementations** in the codebase to maintain consistency
 
@@ -86,8 +87,8 @@ the module layout ("Order of Module Attributes and Directives"), behaviours and 
 
 ### Step 5: Write Comprehensive Tests
 
-Write the unit tests with `references/test-guidelines.md`. For a Core module that reads or
-writes the database, also follow the "Testing Guidelines" of
+Write the unit tests with `references/test-guidelines.md`. In the BoVio API, for a Core module
+that reads or writes the database, also follow the "Testing Guidelines" of
 `references/core-data-guidelines.md`.
 
 ### Step 6: Validate Against Guidelines
@@ -110,8 +111,8 @@ Before finalizing, verify:
   for the same inline pattern and apply the change consistently, or list remaining occurrences)
 - [ ] Code formatted with `mix format`, and no Credo warnings would be introduced
 - [ ] The code-writer checks are clean on every line you changed. The hook runs them after each
-      edit, but it does not see every Bash edit, and `make credo` does not run them. From the
-      repository:
+      edit, but it does not see every Bash edit, and the Credo run of the project does not run
+      them. From the repository:
 
       ```bash
       ${CLAUDE_SKILL_DIR}/checks/check_changes.sh <base-ref>
@@ -125,10 +126,6 @@ Before finalizing, verify:
 
 ## Integration with Codebase
 
-**Provider integrations**: the adapters live in the `bofh_providers` package, not in this
-repository. Core calls them through `BoFH.Core.ProvidersInterface`. A change to an adapter goes
-to the `bofh_providers` repository.
-
 **Internal dependencies**: a dependency declared in `mix.exs` with `repo: @hex_repo` (the private
 hex repository) or with `github: "viodotcom/..."` is internal, like `bofh_providers` or `raa_sdk`.
 A change that belongs to one of them goes to its own repository, not to this one, and this skill
@@ -137,13 +134,8 @@ applies there too:
 - To use the change here before it is released, point the dependency to your local checkout with
   `path:` in `mix.exs` (`{:raa_sdk, path: "../raa-sdk-elixir"}`). Never commit that `path:`.
 
-**Data flow**: API → Core → Provider/Payment → Data → Events → Response
-
-**Testing commands**:
-- `mix test` - Run unit tests
-- `mix format` - Format code
-- `make credo` - Static analysis
-- `make dialyzer` - Type checking
+**Commands**: `mix test`, `mix format`, and the Credo and Dialyzer runs of the project. Use its
+`Makefile` target when it has one, like `make credo` in the BoVio API.
 
 ## Requirements of the Checks
 
@@ -152,11 +144,13 @@ Bash call. The hook and `checks/check_changes.sh` work on macOS and Linux, and n
 
 - `jq`: the hook reads the edit from its JSON. Without `jq` the hook says so and checks nothing.
 - `bash`, `git`, `shasum`, and Elixir with Mix.
-- Credo compiled in the project. When it is not, the hook gives the command to compile it.
+- Credo 1.6 or later compiled in the project. When it is not compiled, the hook gives the
+  command to compile it.
 - `python3`, for the warm VM that runs a check in about 0.2s. Without it, each check starts a new
   VM and takes about 3s.
 
 The hook runs only in a BoVio API checkout and in the repositories of the `FindHotel` and
-`viodotcom` GitHub organizations. `CODE_WRITER_ORGS` changes that list (`FindHotel|viodotcom`). To
-turn the checks off in one project, add its folder to
-`${XDG_CACHE_HOME:-$HOME/.cache}/code-writer-checks/off`.
+`viodotcom` GitHub organizations. `CODE_WRITER_ORGS` changes that list (`FindHotel|viodotcom`).
+The checks that know the apps and the logger of the BoVio API (`CommonLogger`, `OtherAppAlias`,
+`OtherAppPrefix`) run only in a BoVio API checkout. To turn the checks off in one project, add
+its folder to `${XDG_CACHE_HOME:-$HOME/.cache}/code-writer-checks/off`.

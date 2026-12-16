@@ -45,7 +45,7 @@ defmodule CodeWriter.Check.SubjectCallInAssertion do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
 
       source_file
       |> SourceFile.ast()
@@ -53,7 +53,7 @@ defmodule CodeWriter.Check.SubjectCallInAssertion do
       |> elem(1)
       |> Enum.reverse()
       |> Enum.map(fn {line_number, message} ->
-        format_issue(context, line_no: line_number, message: message, trigger: "assert")
+        format_issue(issue_meta, line_no: line_number, message: message, trigger: "assert")
       end)
     else
       []

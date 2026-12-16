@@ -807,13 +807,13 @@ Last but not least, always use the [Elixir naming conventions][6].
 
 ## Dependency Injection
 
-Call modules directly. In tests, mock a plain module with Mimic through `BoFH.Mock`: add it to
-`modules_to_mock` in the app's `test/test_helper.exs`.
+Call modules directly. In tests, mock a plain module with the mock setup the project already has.
 
 Add a behaviour and an `:injections` config key only for a module that talks to an external system
 or must change per environment, and mock that one with [Mox][7] in `test/support/mocks.ex`.
 
-Tests `import BoFH.Mock` and `setup :verify_on_exit!`, never Mox or Mimic directly.
+In the BoVio API, tests mock through `BoFH.Mock`, never Mox or Mimic directly: `bovio-api.md`
+says how.
 
 Behaviours with a default implementation are declared in the same file of their implementation.
 The behaviour defines the name and the default implementation uses the behaviour's name suffixed
@@ -836,7 +836,7 @@ config :core, :injections, currency_rates: MyNamespace.CurrencyRatesMock
 
 # test/support/mocks.ex
 
-BoFH.Mock.Mocker.setup(:mox, modules_to_mock: [MyNamespace.CurrencyRates])
+Mox.defmock(MyNamespace.CurrencyRatesMock, for: MyNamespace.CurrencyRates)
 
 
 # lib/currency_rates.ex

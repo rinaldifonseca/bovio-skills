@@ -46,13 +46,13 @@ defmodule CodeWriter.Check.RepeatedHeadBinding do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for clauses <- FunctionClauses.functions(SourceFile.ast(source_file)),
         %{arguments: arguments, head_meta: head_meta, key: {name, _arity}} <- clauses,
         is_atom(name),
         {variable, line_no, count} <- repeated_bindings(arguments) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: line_no || head_meta[:line],
         message:
           "`#{variable}` is bound in #{count} arguments in the head of `#{name}`: bind each " <>

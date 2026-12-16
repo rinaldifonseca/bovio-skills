@@ -1,6 +1,7 @@
 # bovio-skills
 
-Claude Code skills for work on the BoVio API at Vio.com, in one plugin named `bovio`.
+Claude Code skills for work on the BoVio API and the other Elixir projects of the BoVio team at
+Vio.com, in one plugin named `bovio`.
 
 ## Install the plugin
 
@@ -27,7 +28,7 @@ To get updates without the command, open `/plugin`, go to **Marketplaces**, and 
 
 | Skill | What it does |
 | --- | --- |
-| `code-writer` | Plans, writes and changes Elixir code and its unit tests in the BoVio API and its internal dependencies, with the project guidelines and the rules from code review. It comes with the `code-writer` agent and a hook that checks each edit (needs `jq`). |
+| `code-writer` | Plans, writes and changes Elixir code and its unit tests in BoVio Elixir projects: the BoVio API, its internal dependencies, and the other apps and libraries of the team. It follows the team guidelines and the rules from code review. It comes with the `code-writer` agent and a hook that checks each edit (needs `jq`). |
 
 ## Change a skill
 

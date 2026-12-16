@@ -61,14 +61,18 @@ if [ ! -d "$project/deps/credo" ]; then
   [ "$project" = / ] && exit 0
 fi
 
-# The rules are the rules of the BoVio API, so the checks run only on its code: a BoVio API
-# checkout, known by its Core app, or a repository of the GitHub organizations of its internal
-# dependencies. Other Elixir projects keep their own style. CODE_WRITER_ORGS changes the list.
+# The rules are the rules of the BoVio team, so the checks run only on its code: a BoVio API
+# checkout, known by its Core app, or a repository of the GitHub organizations of the team. Other
+# Elixir projects keep their own style. CODE_WRITER_ORGS changes the list.
 orgs=${CODE_WRITER_ORGS:-FindHotel|viodotcom}
 if [ ! -d "$project/apps/core/lib/core" ] &&
   ! git -C "$project" remote get-url origin 2> /dev/null | grep -qiE "github\.com[:/]($orgs)/"; then
   exit 0
 fi
+# CommonLogger and the OtherApp checks know the umbrella apps and the logger of the BoVio API, so
+# they run only there. Credo matches each name as a regex on the check modules.
+api_only="--ignore-checks CommonLogger,OtherApp"
+[ -d "$project/apps/core/lib/core" ] && api_only=
 
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/code-writer-checks
 mkdir -p "$cache"
@@ -122,19 +126,14 @@ finish() {
   exit "$2"
 }
 
-# When the checks cannot run in a BoVio API checkout, exit 2, so Claude Code sends the note to the
-# model: with exit 0 or 1 only the user sees it, and the agent takes the silence for a clean file.
-# Another project keeps its old exit code, so the checkouts the user does not work in stay quiet.
-not_checked() { # reason fix result old_exit
+# When the checks cannot run, exit 2, so Claude Code sends the note to the model: with exit 0 or 1
+# only the user sees it, and the agent takes the silence for a clean file.
+not_checked() { # reason fix result
   {
     echo "code-writer checks did not run on $file: $1."
     echo "$2"
+    echo "Until then nothing checks your edits. Only the user turns the checks off."
   } >&2
-  if [ ! -d "$project/apps/core/lib/core" ]; then
-    echo "To turn the checks off in this project, add $project to $cache/off" >&2
-    finish "$3" "$4"
-  fi
-  echo "Until then nothing checks your edits. Only the user turns the checks off." >&2
   finish "$3" 2
 }
 
@@ -147,7 +146,7 @@ grep -qxF "$project" "$cache/off" 2> /dev/null && finish off 0
 compile_credo="MIX_ENV=test mix deps.compile credo --include-children"
 recheck="then run $checks/check_changes.sh there for the files you changed."
 [ -d "$project/deps/credo" ] ||
-  not_checked "no deps" "Run \`mix deps.get && $compile_credo\` in $project, $recheck" no-deps 0
+  not_checked "no deps" "Run \`mix deps.get && $compile_credo\` in $project, $recheck" no-deps
 
 start=$SECONDS
 build=$("$checks/build.sh" "$project")
@@ -155,8 +154,8 @@ built=$?
 build_seconds=$((SECONDS - start))
 case $built in
   0) read -r env ebin <<< "$build" ;;
-  2) not_checked "no compiled Credo" "Run \`$compile_credo\` in $project, $recheck" no-build 0 ;;
-  *) not_checked "the checks did not compile" "Report the error above to the user." build-error 1 ;;
+  2) not_checked "no compiled Credo" "Run \`$compile_credo\` in $project, $recheck" no-build ;;
+  *) not_checked "the checks did not compile" "Report the error above to the user." build-error ;;
 esac
 
 # Runs mix in the project with the checks loaded. build.sh says why --no-deps-check.
@@ -179,7 +178,8 @@ run_checks() { # file_to_format credo_args...
 }
 
 start=$SECONDS
-output=$(run_checks "$file" --config-file "$checks/credo.exs" --format oneline --no-color "$file")
+output=$(run_checks "$file" --config-file "$checks/credo.exs" $api_only --format oneline --no-color \
+  "$file")
 exit_status=$?
 mix_seconds=$((SECONDS - start))
 warm=$(grep -c '^code-writer: warm$' <<< "$output")
@@ -192,18 +192,18 @@ parse_error=$(grep -m1 -A1 -E \
 if [[ "$parse_error" == *" ${file#"$project"/}:"[0-9]* ||
   "$parse_error" == *" $file:"[0-9]* ]]; then
   not_checked "it does not parse" "$parse_error
-Fix the file. The hook checks it again after your next edit." no-parse 1
+Fix the file. The hook checks it again after your next edit." no-parse
 fi
 # Credo also exits non-zero when it finds issues, 1 to 31, so a crash is found by its message.
 # Credo exits with 128 or more when it stopped before it checked the file, and a signal that kills
 # the VM gives 128 or more too. A credo.exs that does not parse gives 129 and only a `warning:`.
 if grep -q '^\*\* (' <<< "$output"; then
   not_checked "they crashed" "$(grep -m1 -A1 '^\*\* (' <<< "$output")
-Report this error to the user." credo-error 1
+Report this error to the user." credo-error
 fi
 if [ "$exit_status" -ge 128 ]; then
   not_checked "Credo stopped with exit status $exit_status" "$(grep -m1 -i 'halted\|error' <<< "$output")
-Report this error to the user." credo-error 1
+Report this error to the user." credo-error
 fi
 
 findings=$(grep '^\[' <<< "$output")
@@ -264,7 +264,7 @@ if git -C "$project" ls-files --error-unmatch "$file" > /dev/null 2>&1; then
     mkdir -p "$old/$(dirname "$relative")"
     git -C "$project" show "$base:$relative" > "$old/$relative" 2> /dev/null
     start=$SECONDS
-    run_checks - --config-file "$checks/credo.exs" --config-name head --format oneline \
+    run_checks - --config-file "$checks/credo.exs" --config-name head $api_only --format oneline \
       --no-color "$old/$relative" | sed -n 's/^\[[^]]*\] [^ ]* [^ ]* //p' > "$old/messages"
     head_seconds=$((SECONDS - start))
     # The old messages are matched by file name, not by NR == FNR: that test is also true for the

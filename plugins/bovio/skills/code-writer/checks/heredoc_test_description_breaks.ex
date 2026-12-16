@@ -45,7 +45,7 @@ defmodule CodeWriter.Check.HeredocTestDescriptionBreaks do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
       max_length = Params.get(params, :max_length, __MODULE__)
       lines = SourceFile.lines(source_file)
 
@@ -53,7 +53,7 @@ defmodule CodeWriter.Check.HeredocTestDescriptionBreaks do
           heredoc?(lines, meta),
           not fits_on_one_line?(description, arguments, meta, max_length),
           {line_number, connector} <- movable_conditions(lines, meta[:line], max_length) do
-        format_issue(context,
+        format_issue(issue_meta,
           line_no: line_number,
           message:
             "Move this condition up to the line above: both fit in #{max_length} columns. " <>

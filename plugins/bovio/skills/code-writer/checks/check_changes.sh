@@ -23,7 +23,7 @@ fi
 status=0
 files=0
 # check_file.sh adds one line per file it handled: 0, the number of findings, `off`, or why the
-# checks did not run. A file with no line is in a project with no Credo, or not of the BoVio API.
+# checks did not run. A file with no line is in a project with no Credo, or not of the BoVio team.
 CODE_WRITER_RESULT=$(mktemp)
 export CODE_WRITER_RESULT
 
@@ -52,10 +52,10 @@ if [ "$files" -eq 0 ]; then
     "When your work is committed, pass the commit it started from as the argument."
 elif [ "$skipped" -eq "$files" ]; then
   echo "$changed, all skipped: the checks are off for this project, it has no Credo, or it is" \
-    "not a BoVio API project. Nothing was checked."
+    "not a BoVio project. Nothing was checked."
 elif [ "$clean" -eq "$files" ]; then
   echo "$changed, no code-writer rule broken on the changed lines." \
-    "Tests and \`make credo\` are not part of it."
+    "Tests and the Credo run of the project are not part of it."
 else
   counts="$clean clean, $broken with broken rules, $unchecked not checked"
   [ "$skipped" -gt 0 ] && counts="$counts, $skipped skipped (checks off, no Credo or not BoVio)"

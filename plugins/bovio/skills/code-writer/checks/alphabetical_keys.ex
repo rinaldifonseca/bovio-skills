@@ -35,7 +35,7 @@ defmodule CodeWriter.Check.AlphabeticalKeys do
 
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
     lines = source_file |> SourceFile.source() |> String.split("\n")
 
     for keyed <- find_keyed(source_file),
@@ -43,7 +43,7 @@ defmodule CodeWriter.Check.AlphabeticalKeys do
         not commented?(lines, keyed, keys),
         [key, next_key] <- Enum.chunk_every(keys, 2, 1, :discard),
         after?(key.name, next_key.name) do
-      format_issue(context,
+      format_issue(issue_meta,
         line_no: key.line,
         message: "Sort the keys alphabetically: `#{key.name}` comes after `#{next_key.name}`.",
         trigger: key.name

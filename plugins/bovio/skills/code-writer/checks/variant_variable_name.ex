@@ -41,7 +41,7 @@ defmodule CodeWriter.Check.VariantVariableName do
 
   @spec issues(SourceFile.t(), keyword()) :: [Credo.Issue.t()]
   defp issues(source_file, params) do
-    context = Context.build(source_file, params, __MODULE__)
+    issue_meta = IssueMeta.for(source_file, params)
 
     for clauses <- source_file |> SourceFile.ast() |> FunctionClauses.functions(),
         %{body: body} <- clauses,
@@ -49,7 +49,7 @@ defmodule CodeWriter.Check.VariantVariableName do
         {name, line_no, segments} <- bindings(body),
         parent_name?(name, segments),
         {name, line_no} not in clause_conflicts do
-      format_issue(context, line_no: line_no, message: message(name, segments), trigger: name)
+      format_issue(issue_meta, line_no: line_no, message: message(name, segments), trigger: name)
     end
   end
 

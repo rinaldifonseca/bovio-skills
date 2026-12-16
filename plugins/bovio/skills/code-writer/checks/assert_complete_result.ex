@@ -34,12 +34,12 @@ defmodule CodeWriter.Check.AssertCompleteResult do
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     if TestCode.test_file?(source_file) do
-      context = Context.build(source_file, params, __MODULE__)
+      issue_meta = IssueMeta.for(source_file, params)
 
       (field_messages(source_file) ++ raise_messages(source_file))
       |> Enum.sort()
       |> Enum.map(fn {line_number, message} ->
-        format_issue(context, line_no: line_number, message: message, trigger: "assert")
+        format_issue(issue_meta, line_no: line_number, message: message, trigger: "assert")
       end)
     else
       []
