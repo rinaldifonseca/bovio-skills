@@ -24,7 +24,11 @@ status=0
 files=0
 # check_file.sh adds one line per file it handled: 0, the number of findings, `off`, or why the
 # checks did not run. A file with no line is in a project with no Credo, or not of the BoVio team.
-CODE_WRITER_RESULT=$(mktemp)
+CODE_WRITER_RESULT=$(mktemp 2> /dev/null) || {
+  echo "code-writer checks: cannot write a temporary file, so the folder is read-only and nothing" \
+    "was checked. Run the checks where they can write, such as the workspace-write sandbox of Codex."
+  exit 2
+}
 export CODE_WRITER_RESULT
 
 while IFS= read -r file; do

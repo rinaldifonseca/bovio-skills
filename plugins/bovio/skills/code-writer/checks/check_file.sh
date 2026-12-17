@@ -1,20 +1,19 @@
 #!/usr/bin/env bash
 # Formats an Elixir file and checks it against the code-writer rules, on the lines changed since
-# BASE (HEAD by default). Usage: check_file.sh FILE [BASE], or as a Claude Code PostToolUse hook,
-# which sends the hook JSON on stdin. Exit 2 sends the findings to Claude.
+# BASE (HEAD by default). Usage: check_file.sh FILE [BASE], or as a PostToolUse hook of Claude
+# Code, Codex or Grok, which sends the hook JSON on stdin. Exit 2 sends the findings to the model.
 
-# As a hook, check the file of an Edit or Write, or each file a Bash command changed. Agents often
-# edit with sed or python. Claude Code lists those files in bashEditDiff, but only for files under
-# the session's working directories. A command that changes more than 3 files is a git checkout,
-# rebase or generator, not a hand edit, and formatting its files would touch code nobody wrote.
 if [ -z "$1" ]; then
+  # Codex shows the stderr of exit 2 in place of the apply_patch result, so the model can think
+  # the patch failed and apply it again.
+  saved="Your edit is saved. Do not apply it again. Fix the problems above."
   # Without jq the hook reads no file, and the agent takes the silence for a clean edit.
   if ! command -v jq > /dev/null; then
     echo "code-writer checks did not run: jq is not installed. Ask the user to install jq." >&2
+    echo "$saved" >&2
     exit 2
   fi
-  changed_files=$(jq -r '.tool_input.file_path // empty,
-    (.tool_response.bashEditDiff.changedFiles // [] | select(length <= 3) | .[])')
+  changed_files=$(jq -r -f "$(dirname "$0")/hook_files.jq")
   status=0
   notes=
   while IFS= read -r changed; do
@@ -26,12 +25,13 @@ if [ -z "$1" ]; then
   done <<< "$changed_files"
   # The hook runs after each edit of a batch, so it can report a finding of an in-between state.
   # When a later edit makes that file clean, say so: silence leaves the agent acting on the old
-  # finding. Claude Code reads stdout JSON on exit 0, and stderr on exit 2.
+  # finding. The agent reads stdout JSON on exit 0, and stderr on exit 2.
   if [ -n "$notes" ] && [ "$status" -eq 2 ]; then
     echo "$notes" >&2
   elif [ -n "$notes" ]; then
     jq -n --arg text "$notes" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $text}}'
   fi
+  [ "$status" -eq 2 ] && echo "$saved" >&2
   exit "$status"
 fi
 
@@ -47,35 +47,24 @@ case "$file" in
   *) exit 0 ;;
 esac
 
-project=$(dirname "$file")
-while [ "$project" != / ] && [ ! -d "$project/deps/credo" ]; do
-  project=$(dirname "$project")
-done
-# A checkout whose mix.lock has Credo but that has no deps yet, such as a new worktree, is still a
-# project to check.
-if [ ! -d "$project/deps/credo" ]; then
-  project=$(dirname "$file")
-  while [ "$project" != / ] && ! grep -qs '"credo"' "$project/mix.lock"; do
-    project=$(dirname "$project")
-  done
-  [ "$project" = / ] && exit 0
-fi
-
-# The rules are the rules of the BoVio team, so the checks run only on its code: a BoVio API
-# checkout, known by its Core app, or a repository of the GitHub organizations of the team. Other
-# Elixir projects keep their own style. CODE_WRITER_ORGS changes the list.
-orgs=${CODE_WRITER_ORGS:-FindHotel|viodotcom}
-if [ ! -d "$project/apps/core/lib/core" ] &&
-  ! git -C "$project" remote get-url origin 2> /dev/null | grep -qiE "github\.com[:/]($orgs)/"; then
-  exit 0
-fi
+project=$("$(dirname "$0")/bovio_project.sh" "$(dirname "$file")") || exit 0
 # CommonLogger and the OtherApp checks know the umbrella apps and the logger of the BoVio API, so
 # they run only there. Credo matches each name as a regex on the check modules.
 api_only="--ignore-checks CommonLogger,OtherApp"
 [ -d "$project/apps/core/lib/core" ] && api_only=
 
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/code-writer-checks
-mkdir -p "$cache"
+off=$cache/off
+# The Codex sandbox can read the cache folder but not write it, and `mkdir -p` passes on a folder
+# that exists, so the test is a real write. build.sh and warm.py follow XDG_CACHE_HOME. The warm
+# VM stays off: in $TMPDIR its socket path is too long on macOS, and on Linux the sandbox blocks
+# Unix sockets.
+writable=1
+if ! { mkdir -p "$cache" && touch "$cache/hook.log"; } 2> /dev/null; then
+  export XDG_CACHE_HOME=${TMPDIR:-/tmp} CODE_WRITER_WARM=0
+  cache=$XDG_CACHE_HOME/code-writer-checks
+  { mkdir -p "$cache" && touch "$cache/hook.log"; } 2> /dev/null || writable=
+fi
 checks=$(cd "$(dirname "$0")" && pwd)
 
 # One line per run in hook.log: time, file, findings sent to Claude, seconds spent, and where the
@@ -98,9 +87,10 @@ finish() {
     mv -f "$cache/hook.log" "$cache/hook.log.1" 2> /dev/null
     find "$cache/pending" -type f -mmin +120 -exec rm -f {} + 2> /dev/null
   fi
+  # 2> comes first, so a read-only folder does not add an error line to the agent's message.
   printf '%s\t%s\t%s\t%s\t%s\n' "$(date +%FT%T)" "$file" "$1" "$SECONDS" \
     "load=${load:--} build=$build_seconds mix=$mix_seconds head=$head_seconds warm=$warm" \
-    >> "$cache/hook.log"
+    2> /dev/null >> "$cache/hook.log"
   # check_changes.sh counts these results for its last line.
   [ -n "${CODE_WRITER_RESULT:-}" ] && echo "$1" >> "$CODE_WRITER_RESULT"
   case $1 in
@@ -137,8 +127,21 @@ not_checked() { # reason fix result
   finish "$3" 2
 }
 
-# The off file lists project folders, one per line, where the checks do not run.
-grep -qxF "$project" "$cache/off" 2> /dev/null && finish off 0
+# The off file lists project folders, one per line, where the checks do not run. A sandbox that
+# cannot write the cache folder can still read it.
+grep -qxF "$project" "$off" 2> /dev/null && finish off 0
+
+[ -n "$writable" ] ||
+  not_checked "they cannot write a temporary file, so the folder is read-only" \
+    "Run the checks where they can write, such as the workspace-write sandbox of Codex." read-only
+
+# Mix 1.19 opens a local TCP socket, which the Codex sandbox blocks while network access is off.
+blocked_socket() { # output
+  grep -q 'failed to open a TCP socket.*:eperm' <<< "$1" &&
+    not_checked "the sandbox blocks the local socket of Mix" "Ask the user to allow network access:
+\`sandbox_workspace_write.network_access = true\` in the Codex config, or network access in the
+Codex permissions profile. Then run $checks/check_changes.sh again." sandbox
+}
 
 # Jason defines its Decimal encoder only when Decimal is compiled before it, and Mix does not
 # compile Jason again later. --include-children compiles every dep of Credo in order, with the
@@ -149,13 +152,17 @@ recheck="then run $checks/check_changes.sh there for the files you changed."
   not_checked "no deps" "Run \`mix deps.get && $compile_credo\` in $project, $recheck" no-deps
 
 start=$SECONDS
-build=$("$checks/build.sh" "$project")
+build=$("$checks/build.sh" "$project" 2>&1)
 built=$?
 build_seconds=$((SECONDS - start))
 case $built in
-  0) read -r env ebin <<< "$build" ;;
+  0) read -r env ebin <<< "$(tail -n 1 <<< "$build")" ;;
   2) not_checked "no compiled Credo" "Run \`$compile_credo\` in $project, $recheck" no-build ;;
-  *) not_checked "the checks did not compile" "Report the error above to the user." build-error ;;
+  *)
+    blocked_socket "$build"
+    not_checked "the checks did not compile" "$build
+Report this error to the user." build-error
+    ;;
 esac
 
 # Runs mix in the project with the checks loaded. build.sh says why --no-deps-check.
@@ -183,6 +190,7 @@ output=$(run_checks "$file" --config-file "$checks/credo.exs" $api_only --format
 exit_status=$?
 mix_seconds=$((SECONDS - start))
 warm=$(grep -c '^code-writer: warm$' <<< "$output")
+blocked_socket "$output"
 
 # A file caught between two edits of a batch, or with a merge conflict left, does not parse, and
 # `mix format` stops on it. That is the agent's to fix, not a crash to report, and the mark makes

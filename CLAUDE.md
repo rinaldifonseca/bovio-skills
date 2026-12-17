@@ -42,3 +42,12 @@ claude plugin install bovio@bovio-skills
 ```
 
 Claude Code reads a local marketplace from the folder and does not copy it. After an edit, run `/reload-plugins` in the session, or start a new session.
+
+To test in Codex, install the plugin the same way:
+
+```
+codex plugin marketplace add "$PWD"
+codex plugin add bovio@bovio-skills
+```
+
+Codex copies the plugin when you add it, so run `codex plugin add bovio@bovio-skills` again after each edit. Codex does not replace `${CLAUDE_SKILL_DIR}`, so a `SKILL.md` that uses it says that the variable is the folder of the `SKILL.md`.

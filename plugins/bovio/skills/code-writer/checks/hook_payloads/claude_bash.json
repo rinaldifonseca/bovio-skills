@@ -1,0 +1,1 @@
+{"session_id": "s1", "cwd": "/repo", "hook_event_name": "PostToolUse", "tool_name": "Bash", "tool_input": {"command": "sed -i '' s/a/b/ lib/b.ex"}, "tool_response": {"stdout": "", "bashEditDiff": {"changedFiles": ["/repo/lib/b.ex"]}}}

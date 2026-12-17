@@ -1,0 +1,1 @@
+{"hookEventName": "post_tool_use", "hook_event_name": "PostToolUse", "sessionId": "s1", "session_id": "s1", "cwd": "/repo", "workspaceRoot": "/repo", "toolName": "hashline_edit", "tool_name": "hashline_edit", "toolInput": {"file_path": "lib/g.ex"}, "tool_input": {"file_path": "lib/g.ex"}, "toolResult": {"type": "HashlineEdit"}, "tool_response": {"type": "HashlineEdit"}}
