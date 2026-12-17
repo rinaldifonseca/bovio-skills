@@ -65,7 +65,7 @@ grok plugin update bovio
 
 | Skill | What it does |
 | --- | --- |
-| `code-writer` | Plans, writes and changes Elixir code and its unit tests in BoVio Elixir projects: the BoVio API, its internal dependencies, and the other apps and libraries of the team. It follows the team guidelines and the rules from code review. It comes with the `code-writer` agent (Claude Code and Grok), a hook that checks each edit (needs `jq`), and a hook that points the agent to the skill when a session starts in a BoVio project. In Codex and Grok, the hook does not see the files that a shell command changes. |
+| `code-writer` | Plans, writes and changes Elixir code and its unit tests in BoVio Elixir projects: the BoVio API, its internal dependencies, and the other apps and libraries of the team. It follows the team guidelines and the rules from code review. It comes with the `code-writer` agent (Claude Code and Grok), a hook that checks each edit (needs `jq`), and a hook that points the agent to the skill when a session starts in a BoVio project. Codex checks shell edits in the project without rewriting files and rechecks outstanding changes before the turn ends. Grok cannot see shell edits. |
 
 ## Change a skill
 

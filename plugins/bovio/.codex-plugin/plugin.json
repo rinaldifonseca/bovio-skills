@@ -1,0 +1,6 @@
+{
+  "name": "bovio",
+  "description": "BoVio Elixir skills and checks",
+  "skills": "./skills/",
+  "hooks": ["./hooks/hooks.json", "./hooks/codex.json"]
+}
