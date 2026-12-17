@@ -101,6 +101,10 @@ if ! output="$("$PLUGIN/skills/code-writer/checks/test_hooks.sh" 2>&1)"; then
   finding "test_hooks.sh: $(printf '%s\n' "$output" | grep -v '^ok ' | tr '\n' ' ' | cut -c1-300)"
 fi
 
+if ! python3 -IB "$PLUGIN/skills/code-writer/checks/test_codex_shell.py"; then
+  finding "Codex shell edit regression"
+fi
+
 if [ "$findings" -eq 0 ]; then
   echo "CHECK=OK"
 else

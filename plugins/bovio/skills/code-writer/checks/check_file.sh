@@ -35,6 +35,13 @@ if [ -z "$1" ]; then
   exit "$status"
 fi
 
+# A Codex shell edit supplies the file as it was before the command. Check without writing
+# to the working tree, where a developer or another command may also be editing it.
+before=
+if [ "$1" = --check-only ]; then
+  before=$2
+  shift 2
+fi
 file=$1
 base=${2:-HEAD}
 case "$file" in
@@ -81,6 +88,10 @@ load=$(sysctl -n vm.loadavg 2> /dev/null | awk '{ print $2 }')
 build_seconds=- mix_seconds=- head_seconds=- warm=-
 pending=$cache/pending/$(printf '%s' "$file" | shasum | cut -c1-16)
 finish() {
+  if [ -n "${format_issue:-}" ]; then
+    echo "$format_issue" >&2
+    [ "$1" = 0 ] && set -- 1 2
+  fi
   # Past 1 MB the log becomes hook.log.1, in place of the older one, so it never grows without end.
   # Marks older than 2 hours give no note anymore, so they go too.
   if [ -n "$(find "$cache/hook.log" -size +1024k 2> /dev/null)" ]; then
@@ -93,6 +104,7 @@ finish() {
     2> /dev/null >> "$cache/hook.log"
   # check_changes.sh counts these results for its last line.
   [ -n "${CODE_WRITER_RESULT:-}" ] && echo "$1" >> "$CODE_WRITER_RESULT"
+  [ -n "$before" ] && exit "$2"
   case $1 in
     0)
       if [ -f "$pending" ]; then
@@ -185,7 +197,27 @@ run_checks() { # file_to_format credo_args...
 }
 
 start=$SECONDS
-output=$(run_checks "$file" --config-file "$checks/credo.exs" $api_only --format oneline --no-color \
+format=$file
+format_issue=
+if [ -n "$before" ]; then
+  format=-
+  formatted=$(mktemp) || not_checked "no temporary file" "Check temporary storage." read-only
+  # Use the real filename for formatter options. Keep stdout as bytes, including the last LF.
+  (cd "$project" && MIX_ENV=$env elixir -pa "$ebin" -S mix do loadpaths --no-deps-check + \
+    format --stdin-filename "$file" - < "$file") > "$formatted" 2> "$formatted.err"
+  formatted_status=$?
+  if [ "$formatted_status" != 0 ]; then
+    formatting=$(cat "$formatted.err")
+    rm -f "$formatted" "$formatted.err"
+    blocked_socket "$formatting"
+    not_checked "the formatter failed" "$formatting" format-error
+  fi
+  format_issue=$(python3 -I "$checks/codex_compare.py" format "$before" "$file" "$formatted")
+  compared=$?
+  rm -f "$formatted" "$formatted.err"
+  [ "$compared" = 0 ] || not_checked "could not compare formatting" "$file" format-error
+fi
+output=$(run_checks "$format" --config-file "$checks/credo.exs" $api_only --format oneline --no-color \
   "$file")
 exit_status=$?
 mix_seconds=$((SECONDS - start))
@@ -223,9 +255,36 @@ grep -qs 'MaxLineLength.*max_length: 98[^0-9]' "$project/.credo.exs" ||
 
 # Old code breaks many rules, so report only lines changed since the base. A file git does not
 # track is all new.
-if git -C "$project" ls-files --error-unmatch "$file" > /dev/null 2>&1; then
+changed_diff() {
+  if [ -n "$before" ]; then
+    git diff --no-index --no-ext-diff -U0 -- "$before" "$file"
+  else
+    git -C "$project" diff -U0 "$base" -- "$file"
+  fi
+}
+
+if [ -f "$before" ] || { [ -z "$before" ] && git -C "$project" ls-files --error-unmatch "$file" > /dev/null 2>&1; }; then
+  # A deletion can introduce a finding on an unchanged line (for example removing its
+  # @doc). Compare the diagnostics at the corresponding old lines as well as the diff.
+  introduced=
+  if [ -f "$before" ]; then
+    previous=$(mktemp -d) || not_checked "no temporary directory" "Check temporary storage." read-only
+    relative=${file#"$project"/}
+    mkdir -p "$previous/$(dirname "$relative")" &&
+      cp "$before" "$previous/$relative" || not_checked "cannot read the baseline" "$before" read-only
+    prior=$(run_checks - --config-file "$checks/credo.exs" $api_only --format oneline --no-color "$previous/$relative")
+    prior_status=$?
+    rm -rf "$previous"
+    blocked_socket "$prior"
+    if [ "$prior_status" -ge 128 ] || grep -q '^\*\* (' <<< "$prior"; then
+      not_checked "Credo could not check the baseline" "$prior" credo-error
+    fi
+    introduced=$(python3 -I "$checks/codex_compare.py" findings "$before" "$file" \
+      <(printf '%s\n' "$prior") <(printf '%s\n' "$findings")) ||
+      not_checked "could not compare diagnostics" "$file" credo-error
+  fi
   changed=$(
-    git -C "$project" diff -U0 "$base" -- "$file" |
+    changed_diff |
       sed -n 's/^@@ [^+]*+\([0-9]*\)\(,\([0-9]*\)\)\{0,1\} @@.*/\1 \3/p' |
       awk '{ count = ($2 == "" ? 1 : $2); for (i = 0; i < count; i++) printf "%d ", $1 + i }'
   )
@@ -250,12 +309,12 @@ if git -C "$project" ls-files --error-unmatch "$file" > /dev/null 2>&1; then
       ' "$file"
     )
   fi
-  changed="$changed $touched"
+  changed="$changed $touched $introduced"
   # macOS awk rejects a newline in a -v value, so the line numbers are separated by spaces.
   findings=$(
     awk -v changed="$changed" '
       BEGIN { count = split(changed, list, " "); for (i = 1; i <= count; i++) keep[list[i]] = 1 }
-      { split($3, location, ":"); if (location[2] in keep) print }
+      { if (match($0, /:[0-9]+(:[0-9]+)? /) && (substr($0, RSTART + 1, RLENGTH - 1) + 0) in keep) print }
     ' <<< "$findings"
   )
   [ -z "$findings" ] && finish 0 0
@@ -267,10 +326,18 @@ if git -C "$project" ls-files --error-unmatch "$file" > /dev/null 2>&1; then
   # findings. A MaybePrefix or OtherAppPrefix message the file already had at the base is old: a
   # rename changes every caller.
   if grep -q 'in the head of `\|The function `' <<< "$findings"; then
-    relative=$(git -C "$project" ls-files --full-name -- "$file")
+    if [ -n "$before" ]; then
+      relative=${file#"$project"/}
+    else
+      relative=$(git -C "$project" ls-files --full-name -- "$file")
+    fi
     old=$(mktemp -d)
     mkdir -p "$old/$(dirname "$relative")"
-    git -C "$project" show "$base:$relative" > "$old/$relative" 2> /dev/null
+    if [ -n "$before" ]; then
+      cp "$before" "$old/$relative"
+    else
+      git -C "$project" show "$base:$relative" > "$old/$relative" 2> /dev/null
+    fi
     start=$SECONDS
     run_checks - --config-file "$checks/credo.exs" --config-name head $api_only --format oneline \
       --no-color "$old/$relative" | sed -n 's/^\[[^]]*\] [^ ]* [^ ]* //p' > "$old/messages"
@@ -298,7 +365,7 @@ fi
   # Say why a line the agent did not change is reported.
   if [ -n "${touched:-}" ] && awk -v touched="$touched" '
       BEGIN { count = split(touched, list, " "); for (i = 1; i <= count; i++) old[list[i]] = 1 }
-      { split($3, location, ":"); if (location[2] in old) found = 1 }
+      { if (match($0, /:[0-9]+(:[0-9]+)? /) && (substr($0, RSTART + 1, RLENGTH - 1) + 0) in old) found = 1 }
       END { exit !found }' <<< "$findings"; then
     echo "Some lines above are old lines of a test you changed: a test you touch follows the" \
       "test guidelines in full (review rule R02)."

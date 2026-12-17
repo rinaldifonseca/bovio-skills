@@ -141,8 +141,11 @@ applies there too:
 ## Requirements of the Checks
 
 The plugin that ships this skill runs `checks/check_file.sh` as a hook after each edit and each
-shell command, in Claude Code, Codex and Grok. Only Claude Code tells the hook which files a shell
-command changed. The hook and `checks/check_changes.sh` work on macOS and Linux, and need:
+shell command. Claude Code supplies the paths of shell edits. In Codex, Python 3 records the
+current BoVio project's tracked and non-ignored Elixir files that differ from HEAD before and
+after a shell command. It checks the changed content with the same Credo rules, reports formatting
+without rewriting the files, and verifies outstanding edits again at the end of the turn. Concurrent
+writes in the same checkout can appear in the same comparison. Grok does not supply shell paths. The hook and `checks/check_changes.sh` work on macOS and Linux, and need:
 
 - `jq`: the hook reads the edit from its JSON. Without `jq` the hook says so and checks nothing.
 - `bash`, `git`, `shasum`, and Elixir with Mix.
