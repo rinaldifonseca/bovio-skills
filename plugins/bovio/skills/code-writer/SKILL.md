@@ -21,6 +21,9 @@ checks.
 
 ### Step 1: Load and Review Guidelines
 
+Read each reference below with the `Read` tool, one file per call, and not with `cat` in Bash:
+Bash cuts the output of the long ones. If you have no `Read` tool, read those files in parts.
+
 Before writing ANY code, read these references in this order:
 
 1. `references/coding-guidelines.md`: code style, module layout and ordering, naming, pattern
